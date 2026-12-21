@@ -14,7 +14,7 @@ HauOwO's own README, with the full credits for the models, music and art, is in 
 
 ## Install
 
-The game itself (`Granny.exe` and `Granny_Data`) is not included here. You need one of these:
+`Granny.exe` here is only the starter file with HauOwO's custom icon. It will not run by itself, because the game itself (`Granny_Data`, `GameAssembly.dll` and `UnityPlayer.dll`) is not included. You need one of these:
 
 - HauOwO's Granny: Citlali download, or
 - your own copy of Granny on PC
