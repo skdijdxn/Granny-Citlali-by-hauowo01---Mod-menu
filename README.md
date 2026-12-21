@@ -1,58 +1,46 @@
-# Granny: Citlali Mod
+# Granny: Citlali Mod + Citlali Menu
 
-> **Mod Author:** **HauOwO** *(with AI-assisted coding & development)*  
-> **Type:** Non-profit, Fan-made Mod for *Granny* (PC)
+HauOwO's **Granny: Citlali** mod with a mod menu added. Press **B** in game to open the menu.
 
----
+## Who made what
 
-## 1. Overview
+- **Mod menu:** made by **Suki**, with AI-assisted coding. Suki also made the lag and bug fixes in this version.
+- **Granny: Citlali mod:** made by **HauOwO**. The Citlali model swap, the house, the game modes, the endings and everything else in the mod are their work.
+- **Granny:** made by **DVloper**.
 
-**Granny: Citlali Mod** is a comprehensive fan-made overhaul of the horror game *Granny*. It replaces Granny with **Citlali**, redesigns the entire house in the anime cel-shaded style of **MiSide**, and adds new game modes, interactions, an achievement system, custom endings, and quality-of-life utilities.
+Suki is not HauOwO and does not claim to be. This is an unofficial, free version. If something in the menu breaks, tell Suki, not HauOwO.
 
-### Key Features
-- **Full Visual & Environment Overhaul:** Replaces room interiors (Bedrooms, Kitchen, Living Room, Dining Area, Bathroom, Secret Basement, Backyard, etc.) with *MiSide*-inspired furniture and props, complete with cel-shading (`DrawWorld`), Sobel outlines, lighting, and Bloom post-processing.
-- **Expanded Difficulties & Options:**
-  - **Normal / Easy / Hard** (with reworked keycards, items, and trap placements).
-  - **Yandere Mode:** Citlali moves at extreme speed (10,000 km/h), stays knocked out for only 5 seconds, and cannot hit through walls or closed doors.
-  - **La Peace Mode:** Peaceful mode where Citlali does not attack the player, ideal for exploring the house.
-  - **Extra Options:** `Extra locks`, `Freaky Hu Tao`, `You have only one day`, `More Femboy Note`, and `Citlali can use her skill (she knows where you are)`.
-- **12 Achievements:** Trackable directly from the **ACHIEVEMENTS** menu on the Title Screen:
-  `Dejavu`, `Food poisoning`, `Go find a job`, `Yummy`, `Please close the fridge`, `WHAT ARE YOU LOOKING AT!?`, `Drunk`, `Highscore`, `BOOOOOOM`, `Sparkle?`, `no more freaky`, `are you here?`.
-- **Custom Endings:** Includes custom Bad Ending videos (with Respawn / Title Screen options) and a 3D animated Good Ending sequence with a custom victory screen.
-- **Speedrun & Utility Hotkeys:**
-  - `K`: Open Advanced Settings
-  - `B`: Open the Citlali Menu
-  - `N`: Skip bed wake-up animation
-  - `L`: Toggle / Reset Timer (when red)
-  - `M`: Restart Run
-  - `Z`: Hold to Zoom (scroll up to 300%)
-  - `H`: Hide / Open controls note
+HauOwO's own README, with the full credits for the models, music and art, is in [MOD-README.md](MOD-README.md).
 
----
+## Install
 
-## 2. Asset Sources & Inspiration (Credits)
+The game itself (`Granny.exe` and `Granny_Data`) is not included here. You need one of these:
 
-This mod uses 3D models, textures, shaders, fonts, audio, and ideas from the following games and creators:
+- HauOwO's Granny: Citlali download, or
+- your own copy of Granny on PC
 
-- **Granny** *(DVloper)*: Base game, core gameplay mechanics, item logic, and original AI framework.
-- **MiSide** *(AIHASTO)*: Room furniture, decorative props, cel-shading (`Aihasto/DrawWorld`), post-processing (`SobelOutline`, Bloom, Color Grading), UI typography (`Rounded Mplus 1c`), UI style, and gameplay background music (**"Ambient - Mila"** / *Mila's Room* theme, composed by **MakenCat**).
-- **Trickcal: Chibi Go / Trickcal RE:VIVE** *(EPIDGames)*: Main Menu background music (**"Lobby wait"**).
-- **Genshin Impact** *(HoYoverse)*: Character models and textures for **Citlali**, **Hu Tao** (Freaky Hu Tao & Main Menu Hu Tao), and **Ororon** (baby crib hologram), along with Citlali emoji artwork, food/item props, and the Teyvat map poster.
-- **Honkai: Star Rail** *(HoYoverse)*: **Sparkle Plush** model and the **Remembrance Book** prop.
-- **Yandere Mode & Speedrun Inspiration:** Inspired by **"Granny: The Fastest Granny Ever Existed"** *(Granny: Lightspeed Mode)* created by **xnd79** (including the extreme-speed concept, one-day challenge option, and speedrun hotkeys/timer).
-- **Development Assistance:** Gameplay modding, BepInEx/IL2CPP integration, and custom tooling were built with **AI-assisted coding**.
+Then:
 
----
+1. On this page, click **Code**, then **Download ZIP**, and unzip it.
+2. Close the game.
+3. Copy everything from the unzipped folder into the folder that has `Granny.exe` in it. When Windows asks, choose **Replace the files**.
+4. Start `Granny.exe`. The first launch can take a few minutes and may need internet.
+5. Press **B** to open the menu.
 
-## 3. Important Notes Before Playing
+This was made for the Granny build that HauOwO's mod uses (Unity 6000.0.58). Other versions of the game may not work.
 
-1. **Strictly Non-Profit (Fan-Made):**
-   - This mod is created purely for entertainment and community sharing. It is **100% free and non-profit** — it must **never** be sold or used for any commercial purpose.
-   - All original characters, models, textures, audio, and game assets belong to their respective owners and developers (*DVloper*, *AIHASTO* / *MakenCat*, *EPIDGames*, *HoYoverse*, and *xnd79* for the original extreme-speed mode concept).
-2. **How to Launch Properly:**
-   - Launch the game directly via `Granny.exe` inside the mod folder.
-   - Do **not** delete or move `winhttp.dll`, `doorstop_config.ini`, the `BepInEx` folder, or any `.bin` / `.bundle` / `.mp4` files inside `BepInEx\plugins\CitlaliMod\`, otherwise models, animations, and audio will fail to load.
-3. **Graphics Settings:**
-   - **Image Effects** are automatically enabled in the background (removed from Options) so Sobel outlines and *MiSide* lighting always render as intended.
-4. **Content & Audio Warning:**
-   - Modes such as **Yandere Mode**, **Freaky Hu Tao**, and **You have only one day** feature intense speed, jumpscares, and loud audio cues. Adjust `Volume`, `Music`, and `Sounds` in Options to a comfortable level before playing.
+## What the menu does
+
+- **Player:** god mode, fly, fly through walls, infinite ammo, lock the day, walk speed, field of view
+- **Citlali:** freeze her, hide from her, change her size, make her spin, knock her out, send her away, turn off Freaky Hu Tao
+- **Items:** spawn any item, put it in your hand, hold everything at once
+- **ESP:** items, Citlali, traps, radar
+- **World:** night light, disco light, no fog, game speed, remove traps, restart the run
+- **Teleport:** 10 rooms, plus your own saved spot
+- **Menu:** drag it anywhere, 6 colors
+
+`B` used to skip the bed animation. That is now `N`.
+
+## Free, always
+
+Like the original mod, this is free and non-profit. Please don't sell it.
