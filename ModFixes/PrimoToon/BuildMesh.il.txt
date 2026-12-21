@@ -1,0 +1,454 @@
+IL_0000: ldarg.1
+IL_0001: ldfld System.String CitlaliMod.MeshData::Name
+IL_0006: newobj System.Void UnityEngine.GameObject::.ctor(System.String)
+IL_000b: stloc.0
+IL_000c: ldloc.0
+IL_000d: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_0012: ldarg.2
+IL_0013: ldc.i4.0
+IL_0014: callvirt System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform,System.Boolean)
+IL_0019: newobj System.Void UnityEngine.Mesh::.ctor()
+IL_001e: stloc.1
+IL_001f: ldloc.1
+IL_0020: ldstr "Citlali_"
+IL_0025: ldarg.1
+IL_0026: ldfld System.String CitlaliMod.MeshData::Name
+IL_002b: call System.String System.String::Concat(System.String,System.String)
+IL_0030: callvirt System.Void UnityEngine.Object::set_name(System.String)
+IL_0035: ldloc.1
+IL_0036: ldc.i4.1
+IL_0037: callvirt System.Void UnityEngine.Mesh::set_indexFormat(UnityEngine.Rendering.IndexFormat)
+IL_003c: ldloc.1
+IL_003d: ldarg.1
+IL_003e: ldfld UnityEngine.Vector3[] CitlaliMod.MeshData::Pos
+IL_0043: call Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<!0> Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<UnityEngine.Vector3>::op_Implicit(!0[])
+IL_0048: callvirt System.Void UnityEngine.Mesh::set_vertices(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<UnityEngine.Vector3>)
+IL_004d: ldloc.1
+IL_004e: ldarg.1
+IL_004f: ldfld UnityEngine.Vector3[] CitlaliMod.MeshData::Nor
+IL_0054: call Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<!0> Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<UnityEngine.Vector3>::op_Implicit(!0[])
+IL_0059: callvirt System.Void UnityEngine.Mesh::set_normals(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<UnityEngine.Vector3>)
+IL_005e: ldloc.1
+IL_005f: ldarg.1
+IL_0060: ldfld UnityEngine.Vector2[] CitlaliMod.MeshData::Uv
+IL_0065: call Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<!0> Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<UnityEngine.Vector2>::op_Implicit(!0[])
+IL_006a: callvirt System.Void UnityEngine.Mesh::set_uv(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<UnityEngine.Vector2>)
+IL_006f: ldarg.1
+IL_0070: ldfld UnityEngine.Vector2[] CitlaliMod.MeshData::Uv2
+IL_0075: brfalse.s IL_0088
+IL_0077: ldloc.1
+IL_0078: ldarg.1
+IL_0079: ldfld UnityEngine.Vector2[] CitlaliMod.MeshData::Uv2
+IL_007e: call Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<!0> Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<UnityEngine.Vector2>::op_Implicit(!0[])
+IL_0083: callvirt System.Void UnityEngine.Mesh::set_uv2(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<UnityEngine.Vector2>)
+IL_0088: ldarg.1
+IL_0089: ldfld UnityEngine.Color[] CitlaliMod.MeshData::Col
+IL_008e: brfalse.s IL_00a1
+IL_0090: ldloc.1
+IL_0091: ldarg.1
+IL_0092: ldfld UnityEngine.Color[] CitlaliMod.MeshData::Col
+IL_0097: call Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<!0> Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<UnityEngine.Color>::op_Implicit(!0[])
+IL_009c: callvirt System.Void UnityEngine.Mesh::set_colors(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<UnityEngine.Color>)
+IL_00a1: ldarg.1
+IL_00a2: ldfld UnityEngine.Vector3[] CitlaliMod.MeshData::Pos
+IL_00a7: ldlen
+IL_00a8: conv.i4
+IL_00a9: stloc.2
+IL_00aa: ldloc.2
+IL_00ab: newobj System.Void System.Collections.Generic.Dictionary`2<System.ValueTuple`3<System.Int32,System.Int32,System.Int32>,UnityEngine.Vector3>::.ctor(System.Int32)
+IL_00b0: stloc.3
+IL_00b1: ldc.i4.0
+IL_00b2: stloc.s V_11
+IL_00b4: br IL_014d
+IL_00b9: ldarg.1
+IL_00ba: ldfld UnityEngine.Vector3[] CitlaliMod.MeshData::Pos
+IL_00bf: ldloc.s V_11
+IL_00c1: ldelem.any UnityEngine.Vector3
+IL_00c6: stloc.s V_12
+IL_00c8: ldloca.s V_13
+IL_00ca: ldloc.s V_12
+IL_00cc: ldfld System.Single UnityEngine.Vector3::x
+IL_00d1: ldc.r4 10000
+IL_00d6: mul
+IL_00d7: call System.Single System.MathF::Round(System.Single)
+IL_00dc: conv.i4
+IL_00dd: ldloc.s V_12
+IL_00df: ldfld System.Single UnityEngine.Vector3::y
+IL_00e4: ldc.r4 10000
+IL_00e9: mul
+IL_00ea: call System.Single System.MathF::Round(System.Single)
+IL_00ef: conv.i4
+IL_00f0: ldloc.s V_12
+IL_00f2: ldfld System.Single UnityEngine.Vector3::z
+IL_00f7: ldc.r4 10000
+IL_00fc: mul
+IL_00fd: call System.Single System.MathF::Round(System.Single)
+IL_0102: conv.i4
+IL_0103: call System.Void System.ValueTuple`3<System.Int32,System.Int32,System.Int32>::.ctor(!0,!1,!2)
+IL_0108: ldloc.3
+IL_0109: ldloc.s V_13
+IL_010b: ldloca.s V_14
+IL_010d: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.ValueTuple`3<System.Int32,System.Int32,System.Int32>,UnityEngine.Vector3>::TryGetValue(!0,!1&)
+IL_0112: brfalse.s IL_0132
+IL_0114: ldloc.3
+IL_0115: ldloc.s V_13
+IL_0117: ldloc.s V_14
+IL_0119: ldarg.1
+IL_011a: ldfld UnityEngine.Vector3[] CitlaliMod.MeshData::Nor
+IL_011f: ldloc.s V_11
+IL_0121: ldelem.any UnityEngine.Vector3
+IL_0126: call UnityEngine.Vector3 UnityEngine.Vector3::op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)
+IL_012b: callvirt System.Void System.Collections.Generic.Dictionary`2<System.ValueTuple`3<System.Int32,System.Int32,System.Int32>,UnityEngine.Vector3>::set_Item(!0,!1)
+IL_0130: br.s IL_0147
+IL_0132: ldloc.3
+IL_0133: ldloc.s V_13
+IL_0135: ldarg.1
+IL_0136: ldfld UnityEngine.Vector3[] CitlaliMod.MeshData::Nor
+IL_013b: ldloc.s V_11
+IL_013d: ldelem.any UnityEngine.Vector3
+IL_0142: callvirt System.Void System.Collections.Generic.Dictionary`2<System.ValueTuple`3<System.Int32,System.Int32,System.Int32>,UnityEngine.Vector3>::set_Item(!0,!1)
+IL_0147: ldloc.s V_11
+IL_0149: ldc.i4.1
+IL_014a: add
+IL_014b: stloc.s V_11
+IL_014d: ldloc.s V_11
+IL_014f: ldloc.2
+IL_0150: blt IL_00b9
+IL_0155: ldloc.2
+IL_0156: newarr UnityEngine.Vector4
+IL_015b: stloc.s V_4
+IL_015d: ldc.i4.0
+IL_015e: stloc.s V_15
+IL_0160: br IL_01f5
+IL_0165: ldarg.1
+IL_0166: ldfld UnityEngine.Vector3[] CitlaliMod.MeshData::Pos
+IL_016b: ldloc.s V_15
+IL_016d: ldelem.any UnityEngine.Vector3
+IL_0172: stloc.s V_16
+IL_0174: ldloca.s V_17
+IL_0176: ldloc.s V_16
+IL_0178: ldfld System.Single UnityEngine.Vector3::x
+IL_017d: ldc.r4 10000
+IL_0182: mul
+IL_0183: call System.Single System.MathF::Round(System.Single)
+IL_0188: conv.i4
+IL_0189: ldloc.s V_16
+IL_018b: ldfld System.Single UnityEngine.Vector3::y
+IL_0190: ldc.r4 10000
+IL_0195: mul
+IL_0196: call System.Single System.MathF::Round(System.Single)
+IL_019b: conv.i4
+IL_019c: ldloc.s V_16
+IL_019e: ldfld System.Single UnityEngine.Vector3::z
+IL_01a3: ldc.r4 10000
+IL_01a8: mul
+IL_01a9: call System.Single System.MathF::Round(System.Single)
+IL_01ae: conv.i4
+IL_01af: call System.Void System.ValueTuple`3<System.Int32,System.Int32,System.Int32>::.ctor(!0,!1,!2)
+IL_01b4: ldloc.3
+IL_01b5: ldloc.s V_17
+IL_01b7: callvirt !1 System.Collections.Generic.Dictionary`2<System.ValueTuple`3<System.Int32,System.Int32,System.Int32>,UnityEngine.Vector3>::get_Item(!0)
+IL_01bc: stloc.s V_19
+IL_01be: ldloca.s V_19
+IL_01c0: call UnityEngine.Vector3 UnityEngine.Vector3::get_normalized()
+IL_01c5: stloc.s V_18
+IL_01c7: ldloc.s V_4
+IL_01c9: ldloc.s V_15
+IL_01cb: ldloc.s V_18
+IL_01cd: ldfld System.Single UnityEngine.Vector3::x
+IL_01d2: ldloc.s V_18
+IL_01d4: ldfld System.Single UnityEngine.Vector3::y
+IL_01d9: ldloc.s V_18
+IL_01db: ldfld System.Single UnityEngine.Vector3::z
+IL_01e0: ldc.r4 0
+IL_01e5: newobj System.Void UnityEngine.Vector4::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_01ea: stelem.any UnityEngine.Vector4
+IL_01ef: ldloc.s V_15
+IL_01f1: ldc.i4.1
+IL_01f2: add
+IL_01f3: stloc.s V_15
+IL_01f5: ldloc.s V_15
+IL_01f7: ldloc.2
+IL_01f8: blt IL_0165
+IL_01fd: ldloc.1
+IL_01fe: ldloc.s V_4
+IL_0200: call Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<!0> Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<UnityEngine.Vector4>::op_Implicit(!0[])
+IL_0205: callvirt System.Void UnityEngine.Mesh::set_tangents(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<UnityEngine.Vector4>)
+IL_020a: ldloc.2
+IL_020b: newarr System.Byte
+IL_0210: stloc.s V_5
+IL_0212: ldloc.2
+IL_0213: ldc.i4.4
+IL_0214: mul
+IL_0215: newobj System.Void System.Collections.Generic.List`1<CitlaliMod.BoneWeight1>::.ctor(System.Int32)
+IL_021a: stloc.s V_6
+IL_021c: ldc.i4.0
+IL_021d: stloc.s V_20
+IL_021f: br IL_02c9
+IL_0224: ldloc.s V_20
+IL_0226: ldc.i4.4
+IL_0227: mul
+IL_0228: stloc.s V_21
+IL_022a: ldc.i4.0
+IL_022b: stloc.s V_22
+IL_022d: ldc.i4.0
+IL_022e: stloc.s V_23
+IL_0230: br.s IL_0283
+IL_0232: ldarg.1
+IL_0233: ldfld System.Single[] CitlaliMod.MeshData::Weights
+IL_0238: ldloc.s V_21
+IL_023a: ldloc.s V_23
+IL_023c: add
+IL_023d: ldelem.r4
+IL_023e: stloc.s V_24
+IL_0240: ldloc.s V_24
+IL_0242: ldc.r4 0
+IL_0247: ble.un.s IL_027d
+IL_0249: ldloc.s V_6
+IL_024b: ldloca.s V_25
+IL_024d: initobj CitlaliMod.BoneWeight1
+IL_0253: ldloca.s V_25
+IL_0255: ldloc.s V_24
+IL_0257: stfld System.Single CitlaliMod.BoneWeight1::weight
+IL_025c: ldloca.s V_25
+IL_025e: ldarg.1
+IL_025f: ldfld System.Int32[] CitlaliMod.MeshData::BoneIdx
+IL_0264: ldloc.s V_21
+IL_0266: ldloc.s V_23
+IL_0268: add
+IL_0269: ldelem.i4
+IL_026a: stfld System.Int32 CitlaliMod.BoneWeight1::boneIndex
+IL_026f: ldloc.s V_25
+IL_0271: callvirt System.Void System.Collections.Generic.List`1<CitlaliMod.BoneWeight1>::Add(!0)
+IL_0276: ldloc.s V_22
+IL_0278: ldc.i4.1
+IL_0279: add
+IL_027a: conv.u1
+IL_027b: stloc.s V_22
+IL_027d: ldloc.s V_23
+IL_027f: ldc.i4.1
+IL_0280: add
+IL_0281: stloc.s V_23
+IL_0283: ldloc.s V_23
+IL_0285: ldc.i4.4
+IL_0286: blt.s IL_0232
+IL_0288: ldloc.s V_22
+IL_028a: brtrue.s IL_02bc
+IL_028c: ldloc.s V_6
+IL_028e: ldloca.s V_25
+IL_0290: initobj CitlaliMod.BoneWeight1
+IL_0296: ldloca.s V_25
+IL_0298: ldc.r4 1
+IL_029d: stfld System.Single CitlaliMod.BoneWeight1::weight
+IL_02a2: ldloca.s V_25
+IL_02a4: ldarg.1
+IL_02a5: ldfld System.Int32[] CitlaliMod.MeshData::BoneIdx
+IL_02aa: ldloc.s V_21
+IL_02ac: ldelem.i4
+IL_02ad: stfld System.Int32 CitlaliMod.BoneWeight1::boneIndex
+IL_02b2: ldloc.s V_25
+IL_02b4: callvirt System.Void System.Collections.Generic.List`1<CitlaliMod.BoneWeight1>::Add(!0)
+IL_02b9: ldc.i4.1
+IL_02ba: stloc.s V_22
+IL_02bc: ldloc.s V_5
+IL_02be: ldloc.s V_20
+IL_02c0: ldloc.s V_22
+IL_02c2: stelem.i1
+IL_02c3: ldloc.s V_20
+IL_02c5: ldc.i4.1
+IL_02c6: add
+IL_02c7: stloc.s V_20
+IL_02c9: ldloc.s V_20
+IL_02cb: ldloc.2
+IL_02cc: blt IL_0224
+IL_02d1: ldloc.s V_6
+IL_02d3: callvirt !0[] System.Collections.Generic.List`1<CitlaliMod.BoneWeight1>::ToArray()
+IL_02d8: stloc.s V_7
+IL_02da: ldloc.s V_5
+IL_02dc: dup
+IL_02dd: stloc.s V_27
+IL_02df: brfalse.s IL_02e7
+IL_02e1: ldloc.s V_27
+IL_02e3: ldlen
+IL_02e4: conv.i4
+IL_02e5: brtrue.s IL_02ed
+IL_02e7: ldc.i4.0
+IL_02e8: conv.u
+IL_02e9: stloc.s V_26
+IL_02eb: br.s IL_02f8
+IL_02ed: ldloc.s V_27
+IL_02ef: ldc.i4.0
+IL_02f0: ldelema System.Byte
+IL_02f5: conv.u
+IL_02f6: stloc.s V_26
+IL_02f8: ldloc.s V_7
+IL_02fa: dup
+IL_02fb: stloc.s V_29
+IL_02fd: brfalse.s IL_0305
+IL_02ff: ldloc.s V_29
+IL_0301: ldlen
+IL_0302: conv.i4
+IL_0303: brtrue.s IL_030b
+IL_0305: ldc.i4.0
+IL_0306: conv.u
+IL_0307: stloc.s V_28
+IL_0309: br.s IL_0316
+IL_030b: ldloc.s V_29
+IL_030d: ldc.i4.0
+IL_030e: ldelema CitlaliMod.BoneWeight1
+IL_0313: conv.u
+IL_0314: stloc.s V_28
+IL_0316: ldloc.1
+IL_0317: ldloc.s V_26
+IL_0319: call System.IntPtr System.IntPtr::op_Explicit(System.Void*)
+IL_031e: ldloc.s V_5
+IL_0320: ldlen
+IL_0321: conv.i4
+IL_0322: ldloc.s V_28
+IL_0324: call System.IntPtr System.IntPtr::op_Explicit(System.Void*)
+IL_0329: ldloc.s V_7
+IL_032b: ldlen
+IL_032c: conv.i4
+IL_032d: callvirt System.Void UnityEngine.Mesh::InternalSetBoneWeights(System.IntPtr,System.Int32,System.IntPtr,System.Int32)
+IL_0332: ldnull
+IL_0333: stloc.s V_29
+IL_0335: ldnull
+IL_0336: stloc.s V_27
+IL_0338: ldloc.1
+IL_0339: ldarg.1
+IL_033a: ldfld System.Collections.Generic.List`1<CitlaliMod.SubMeshData> CitlaliMod.MeshData::Subs
+IL_033f: callvirt System.Int32 System.Collections.Generic.List`1<CitlaliMod.SubMeshData>::get_Count()
+IL_0344: callvirt System.Void UnityEngine.Mesh::set_subMeshCount(System.Int32)
+IL_0349: ldarg.1
+IL_034a: ldfld System.Collections.Generic.List`1<CitlaliMod.SubMeshData> CitlaliMod.MeshData::Subs
+IL_034f: callvirt System.Int32 System.Collections.Generic.List`1<CitlaliMod.SubMeshData>::get_Count()
+IL_0354: newarr UnityEngine.Material
+IL_0359: stloc.s V_8
+IL_035b: ldc.i4.0
+IL_035c: stloc.s V_30
+IL_035e: br.s IL_03a0
+IL_0360: ldloc.1
+IL_0361: ldarg.1
+IL_0362: ldfld System.Collections.Generic.List`1<CitlaliMod.SubMeshData> CitlaliMod.MeshData::Subs
+IL_0367: ldloc.s V_30
+IL_0369: callvirt !0 System.Collections.Generic.List`1<CitlaliMod.SubMeshData>::get_Item(System.Int32)
+IL_036e: ldfld System.Int32[] CitlaliMod.SubMeshData::Indices
+IL_0373: call Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<!0> Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<System.Int32>::op_Implicit(!0[])
+IL_0378: ldloc.s V_30
+IL_037a: ldc.i4.0
+IL_037b: callvirt System.Void UnityEngine.Mesh::SetTriangles(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<System.Int32>,System.Int32,System.Boolean)
+IL_0380: ldloc.s V_8
+IL_0382: ldloc.s V_30
+IL_0384: ldarg.s mats
+IL_0386: ldarg.1
+IL_0387: ldfld System.Collections.Generic.List`1<CitlaliMod.SubMeshData> CitlaliMod.MeshData::Subs
+IL_038c: ldloc.s V_30
+IL_038e: callvirt !0 System.Collections.Generic.List`1<CitlaliMod.SubMeshData>::get_Item(System.Int32)
+IL_0393: ldfld System.Int32 CitlaliMod.SubMeshData::Mat
+IL_0398: ldelem.ref
+IL_0399: stelem.ref
+IL_039a: ldloc.s V_30
+IL_039c: ldc.i4.1
+IL_039d: add
+IL_039e: stloc.s V_30
+IL_03a0: ldloc.s V_30
+IL_03a2: ldarg.1
+IL_03a3: ldfld System.Collections.Generic.List`1<CitlaliMod.SubMeshData> CitlaliMod.MeshData::Subs
+IL_03a8: callvirt System.Int32 System.Collections.Generic.List`1<CitlaliMod.SubMeshData>::get_Count()
+IL_03ad: blt.s IL_0360
+IL_03af: ldarg.0
+IL_03b0: ldfld UnityEngine.Transform[] CitlaliMod.CitlaliInstance::bones
+IL_03b5: ldlen
+IL_03b6: conv.i4
+IL_03b7: newarr UnityEngine.Matrix4x4
+IL_03bc: stloc.s V_9
+IL_03be: ldloc.0
+IL_03bf: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_03c4: callvirt UnityEngine.Matrix4x4 UnityEngine.Transform::get_localToWorldMatrix()
+IL_03c9: stloc.s V_10
+IL_03cb: ldc.i4.0
+IL_03cc: stloc.s V_31
+IL_03ce: br.s IL_03f4
+IL_03d0: ldloc.s V_9
+IL_03d2: ldloc.s V_31
+IL_03d4: ldarg.0
+IL_03d5: ldfld UnityEngine.Transform[] CitlaliMod.CitlaliInstance::bones
+IL_03da: ldloc.s V_31
+IL_03dc: ldelem.ref
+IL_03dd: callvirt UnityEngine.Matrix4x4 UnityEngine.Transform::get_worldToLocalMatrix()
+IL_03e2: ldloc.s V_10
+IL_03e4: call UnityEngine.Matrix4x4 UnityEngine.Matrix4x4::op_Multiply(UnityEngine.Matrix4x4,UnityEngine.Matrix4x4)
+IL_03e9: stelem.any UnityEngine.Matrix4x4
+IL_03ee: ldloc.s V_31
+IL_03f0: ldc.i4.1
+IL_03f1: add
+IL_03f2: stloc.s V_31
+IL_03f4: ldloc.s V_31
+IL_03f6: ldarg.0
+IL_03f7: ldfld UnityEngine.Transform[] CitlaliMod.CitlaliInstance::bones
+IL_03fc: ldlen
+IL_03fd: conv.i4
+IL_03fe: blt.s IL_03d0
+IL_0400: ldloc.s V_9
+IL_0402: dup
+IL_0403: stloc.s V_33
+IL_0405: brfalse.s IL_040d
+IL_0407: ldloc.s V_33
+IL_0409: ldlen
+IL_040a: conv.i4
+IL_040b: brtrue.s IL_0413
+IL_040d: ldc.i4.0
+IL_040e: conv.u
+IL_040f: stloc.s V_32
+IL_0411: br.s IL_041e
+IL_0413: ldloc.s V_33
+IL_0415: ldc.i4.0
+IL_0416: ldelema UnityEngine.Matrix4x4
+IL_041b: conv.u
+IL_041c: stloc.s V_32
+IL_041e: ldloc.1
+IL_041f: ldloc.s V_32
+IL_0421: call System.IntPtr System.IntPtr::op_Explicit(System.Void*)
+IL_0426: ldloc.s V_9
+IL_0428: ldlen
+IL_0429: conv.i4
+IL_042a: callvirt System.Void UnityEngine.Mesh::SetBindposesFromScript_NativeArray(System.IntPtr,System.Int32)
+IL_042f: ldnull
+IL_0430: stloc.s V_33
+IL_0432: ldloc.1
+IL_0433: callvirt System.Void UnityEngine.Mesh::RecalculateBounds()
+IL_0438: ldloc.1
+IL_0439: ldc.i4.s 32
+IL_043b: callvirt System.Void UnityEngine.Object::set_hideFlags(UnityEngine.HideFlags)
+IL_0440: ldloc.0
+IL_0441: call Il2CppSystem.Type Il2CppInterop.Runtime.Il2CppType::Of<UnityEngine.SkinnedMeshRenderer>()
+IL_0446: callvirt UnityEngine.Component UnityEngine.GameObject::AddComponent(Il2CppSystem.Type)
+IL_044b: callvirt !!0 Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase::TryCast<UnityEngine.SkinnedMeshRenderer>()
+IL_0450: dup
+IL_0451: ldloc.1
+IL_0452: callvirt System.Void UnityEngine.SkinnedMeshRenderer::set_sharedMesh(UnityEngine.Mesh)
+IL_0457: dup
+IL_0458: ldarg.3
+IL_0459: callvirt System.Void UnityEngine.SkinnedMeshRenderer::set_bones(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray`1<UnityEngine.Transform>)
+IL_045e: dup
+IL_045f: ldarg.0
+IL_0460: ldfld UnityEngine.Transform[] CitlaliMod.CitlaliInstance::bones
+IL_0465: ldc.i4.0
+IL_0466: ldelem.ref
+IL_0467: callvirt System.Void UnityEngine.SkinnedMeshRenderer::set_rootBone(UnityEngine.Transform)
+IL_046c: dup
+IL_046d: ldloc.s V_8
+IL_046f: call Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray`1<!0> Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray`1<UnityEngine.Material>::op_Implicit(!0[])
+IL_0474: callvirt System.Void UnityEngine.Renderer::set_sharedMaterials(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray`1<UnityEngine.Material>)
+IL_0479: dup
+IL_047a: ldc.i4.1
+IL_047b: callvirt System.Void UnityEngine.SkinnedMeshRenderer::set_updateWhenOffscreen(System.Boolean)
+IL_0480: dup
+IL_0481: ldc.i4.4
+IL_0482: callvirt System.Void UnityEngine.SkinnedMeshRenderer::set_quality(UnityEngine.SkinQuality)
+IL_0487: dup
+IL_0488: ldc.i4.1
+IL_0489: callvirt System.Void UnityEngine.Renderer::set_shadowCastingMode(UnityEngine.Rendering.ShadowCastingMode)
+IL_048e: ldc.i4.1
+IL_048f: callvirt System.Void UnityEngine.Renderer::set_receiveShadows(System.Boolean)
+IL_0494: ret

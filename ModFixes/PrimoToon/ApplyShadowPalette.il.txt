@@ -1,0 +1,81 @@
+IL_0000: ldarg.0
+IL_0001: ldstr "_FirstShadowMultColor"
+IL_0006: ldc.r4 0,8088
+IL_000b: ldc.r4 0,7672
+IL_0010: ldc.r4 0,7672
+IL_0015: ldc.r4 1
+IL_001a: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_001f: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0024: ldarg.0
+IL_0025: ldstr "_FirstShadowMultColor2"
+IL_002a: ldc.r4 0,8985
+IL_002f: ldc.r4 0,8849
+IL_0034: ldc.r4 0,9706
+IL_0039: ldc.r4 1
+IL_003e: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_0043: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0048: ldarg.0
+IL_0049: ldstr "_FirstShadowMultColor3"
+IL_004e: ldc.r4 0,9
+IL_0053: ldc.r4 0,7
+IL_0058: ldc.r4 0,75
+IL_005d: ldc.r4 1
+IL_0062: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_0067: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_006c: ldarg.0
+IL_006d: ldstr "_FirstShadowMultColor4"
+IL_0072: ldc.r4 0,898
+IL_0077: ldc.r4 0,8863
+IL_007c: ldc.r4 0,9686
+IL_0081: ldc.r4 1
+IL_0086: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_008b: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0090: ldarg.0
+IL_0091: ldstr "_FirstShadowMultColor5"
+IL_0096: ldc.r4 0,9922
+IL_009b: ldc.r4 0,8627
+IL_00a0: ldc.r4 0,8235
+IL_00a5: ldc.r4 1
+IL_00aa: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_00af: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_00b4: ldarg.0
+IL_00b5: ldstr "_CoolShadowMultColor"
+IL_00ba: ldc.r4 0,5961
+IL_00bf: ldc.r4 0,6078
+IL_00c4: ldc.r4 0,6392
+IL_00c9: ldc.r4 1
+IL_00ce: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_00d3: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_00d8: ldarg.0
+IL_00d9: ldstr "_CoolShadowMultColor2"
+IL_00de: ldc.r4 0,9
+IL_00e3: ldc.r4 0,7
+IL_00e8: ldc.r4 0,75
+IL_00ed: ldc.r4 1
+IL_00f2: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_00f7: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_00fc: ldarg.0
+IL_00fd: ldstr "_CoolShadowMultColor3"
+IL_0102: ldc.r4 0,9
+IL_0107: ldc.r4 0,7
+IL_010c: ldc.r4 0,75
+IL_0111: ldc.r4 1
+IL_0116: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_011b: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0120: ldarg.0
+IL_0121: ldstr "_CoolShadowMultColor4"
+IL_0126: ldc.r4 0,7686
+IL_012b: ldc.r4 0,7529
+IL_0130: ldc.r4 0,8588
+IL_0135: ldc.r4 1
+IL_013a: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_013f: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0144: ldarg.0
+IL_0145: ldstr "_CoolShadowMultColor5"
+IL_014a: ldc.r4 0,9765
+IL_014f: ldc.r4 0,8431
+IL_0154: ldc.r4 0,8196
+IL_0159: ldc.r4 1
+IL_015e: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_0163: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0168: ret

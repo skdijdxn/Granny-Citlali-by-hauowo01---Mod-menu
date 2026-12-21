@@ -1,0 +1,24 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.2.2f1
+CRC: 2935238641
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: b239f4f4966e1e265170899e6957e00e
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 577540d84c94cf2febf4c672bbf9e8f5
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 9258a1ae46cc48a4eddf03f749f1057c
+HashAppended: 0
+ClassTypes:
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 200
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/PrimoToon/PrimoToon.shader
+- Assets/PrimoToon/PrimoToonVariants.shadervariants
+Dependencies: []

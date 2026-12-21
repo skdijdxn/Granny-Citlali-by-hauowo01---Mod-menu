@@ -1,0 +1,6 @@
+GPU regression checks on NVIDIA GeForce RTX 4060 Laptop GPU / Direct3D11
+PASS point at origin: (0.267261, 0.534523, 0.801784)
+PASS translated point: (0.267261, 0.534523, 0.801784)
+PASS directional unaffected by translation: (0.267261, 0.534523, 0.801784)
+PASS light coincident with vertex: (0.707107, 0.707107, 0.000000)
+PASS no active light: (0.707107, 0.707107, 0.000000)

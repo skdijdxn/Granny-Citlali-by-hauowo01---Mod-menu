@@ -1,0 +1,69 @@
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.Transform CitlaliMod.CitlaliInstance::headBone
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brtrue.s IL_001b
+IL_000e: ldarg.0
+IL_000f: ldfld System.Collections.Generic.List`1<UnityEngine.Material> CitlaliMod.CitlaliInstance::faceMaterials
+IL_0014: callvirt System.Int32 System.Collections.Generic.List`1<UnityEngine.Material>::get_Count()
+IL_0019: brtrue.s IL_001c
+IL_001b: ret
+IL_001c: ldarg.0
+IL_001d: ldfld UnityEngine.GameObject CitlaliMod.CitlaliInstance::root
+IL_0022: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_0027: dup
+IL_0028: ldarg.0
+IL_0029: ldfld UnityEngine.Transform CitlaliMod.CitlaliInstance::headBone
+IL_002e: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_forward()
+IL_0033: callvirt UnityEngine.Vector3 UnityEngine.Transform::InverseTransformDirection(UnityEngine.Vector3)
+IL_0038: stloc.0
+IL_0039: ldarg.0
+IL_003a: ldfld UnityEngine.Transform CitlaliMod.CitlaliInstance::headBone
+IL_003f: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_right()
+IL_0044: callvirt UnityEngine.Vector3 UnityEngine.Transform::InverseTransformDirection(UnityEngine.Vector3)
+IL_0049: stloc.1
+IL_004a: ldloca.s V_2
+IL_004c: ldloc.0
+IL_004d: ldfld System.Single UnityEngine.Vector3::x
+IL_0052: ldloc.0
+IL_0053: ldfld System.Single UnityEngine.Vector3::y
+IL_0058: ldloc.0
+IL_0059: ldfld System.Single UnityEngine.Vector3::z
+IL_005e: ldc.r4 0
+IL_0063: call System.Void UnityEngine.Vector4::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_0068: ldloca.s V_3
+IL_006a: ldloc.1
+IL_006b: ldfld System.Single UnityEngine.Vector3::x
+IL_0070: ldloc.1
+IL_0071: ldfld System.Single UnityEngine.Vector3::y
+IL_0076: ldloc.1
+IL_0077: ldfld System.Single UnityEngine.Vector3::z
+IL_007c: ldc.r4 0
+IL_0081: call System.Void UnityEngine.Vector4::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_0086: ldc.i4.0
+IL_0087: stloc.s V_4
+IL_0089: br.s IL_00c1
+IL_008b: ldarg.0
+IL_008c: ldfld System.Collections.Generic.List`1<UnityEngine.Material> CitlaliMod.CitlaliInstance::faceMaterials
+IL_0091: ldloc.s V_4
+IL_0093: callvirt !0 System.Collections.Generic.List`1<UnityEngine.Material>::get_Item(System.Int32)
+IL_0098: ldstr "_headForwardVector"
+IL_009d: ldloc.2
+IL_009e: call System.Void CitlaliMod.CitlaliInstance::SetV(UnityEngine.Material,System.String,UnityEngine.Vector4)
+IL_00a3: ldarg.0
+IL_00a4: ldfld System.Collections.Generic.List`1<UnityEngine.Material> CitlaliMod.CitlaliInstance::faceMaterials
+IL_00a9: ldloc.s V_4
+IL_00ab: callvirt !0 System.Collections.Generic.List`1<UnityEngine.Material>::get_Item(System.Int32)
+IL_00b0: ldstr "_headRightVector"
+IL_00b5: ldloc.3
+IL_00b6: call System.Void CitlaliMod.CitlaliInstance::SetV(UnityEngine.Material,System.String,UnityEngine.Vector4)
+IL_00bb: ldloc.s V_4
+IL_00bd: ldc.i4.1
+IL_00be: add
+IL_00bf: stloc.s V_4
+IL_00c1: ldloc.s V_4
+IL_00c3: ldarg.0
+IL_00c4: ldfld System.Collections.Generic.List`1<UnityEngine.Material> CitlaliMod.CitlaliInstance::faceMaterials
+IL_00c9: callvirt System.Int32 System.Collections.Generic.List`1<UnityEngine.Material>::get_Count()
+IL_00ce: blt.s IL_008b
+IL_00d0: ret

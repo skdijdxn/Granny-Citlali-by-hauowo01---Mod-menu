@@ -1,0 +1,9 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.2.2f1
+CRC: 2547263247
+HashAppended: 0
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: miside-ororon-hologram.bundle
+      Dependencies: {}

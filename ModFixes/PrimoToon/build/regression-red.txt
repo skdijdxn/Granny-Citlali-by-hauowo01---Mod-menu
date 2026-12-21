@@ -1,0 +1,3 @@
+Original GPU light direction: A=(0.267261, 0.534523, 0.801784), translated B=(0.579324, 0.331042, -0.744845), difference=1,590864
+Both cases place the point light at the same offset (1,2,3) from the surface.
+RED reproduced: translating the model and point light changes shading direction.

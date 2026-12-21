@@ -1,0 +1,12 @@
+GPU Gamma color regression using actual color/bicubic/environment helper source
+PASS sRGB texture decoded, alpha retained: RGBA(0.214041, 0.050876, 0.522522, 0.370000)
+PASS color texture roundtrip: RGBA(0.500000, 0.250000, 0.750000, 0.370000)
+PASS half linear lighting encoded once: RGBA(0.360780, 0.173492, 0.548069, 0.370000)
+PASS data texture RGBA unchanged: RGBA(0.500000, 0.250000, 0.750000, 0.370000)
+PASS material color RGB decoded, alpha retained: RGBA(0.214041, 0.050876, 0.522522, 0.370000)
+PASS fourth light uses own position and linear color: RGBA(0.214041, 0.050876, 0.522522, 1.000000)
+PASS no lights with zero attenuation stays finite: RGBA(0.000000, 0.000000, 0.000000, 1.000000)
+PASS HDR environment tint bounded to max RGB=1: RGBA(1.000000, 0.195691, 0.039503, 1.000000)
+PASS RGBA32 sRGB runtime sample decodes once: RGBA(0.215861, 0.051269, 0.527115, 0.368628)
+PASS RGBA32 sRGB runtime color roundtrip: RGBA(0.501961, 0.250981, 0.752941, 0.368628)
+PASS Linear host bypass: RGBA(0.500000, 0.250000, 0.750000, 0.370000)

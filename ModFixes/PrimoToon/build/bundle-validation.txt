@@ -1,0 +1,4 @@
+PASS Unity reloaded built AssetBundle
+Shader=.festivity/PrimoToon
+assets/primotoon/primotoon.shader
+assets/primotoon/primotoonvariants.shadervariants

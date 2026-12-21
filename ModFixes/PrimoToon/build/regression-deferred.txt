@@ -1,0 +1,5 @@
+Actual Camera Forward versus DeferredShading, forward-only PrimoToon quad at eye-depth5, deferred cabinet behind, transparent green behind.
+Forward actual=Forward, center RGBA=RGBA(1.000000, 0.000000, 0.000000, 1.000000), depth=4,999987
+PASS native camera color/depth contains forward-only surface.
+DeferredShading actual=DeferredShading, center RGBA=RGBA(1.000000, 0.000000, 0.000000, 1.000000), depth=4,999987
+PASS native camera color/depth contains forward-only surface.

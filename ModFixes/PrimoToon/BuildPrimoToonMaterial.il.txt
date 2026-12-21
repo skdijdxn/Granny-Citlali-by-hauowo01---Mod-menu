@@ -1,0 +1,834 @@
+IL_0000: ldarg.1
+IL_0001: ldfld System.String CitlaliMod.MatData::Name
+IL_0006: ldstr "eye"
+IL_000b: ldc.i4.5
+IL_000c: callvirt System.Boolean System.String::Equals(System.String,System.StringComparison)
+IL_0011: brfalse IL_0166
+IL_0016: ldc.i4.5
+IL_0017: newarr System.String
+IL_001c: dup
+IL_001d: ldc.i4.0
+IL_001e: ldstr "Unlit/Texture"
+IL_0023: stelem.ref
+IL_0024: dup
+IL_0025: ldc.i4.1
+IL_0026: ldstr "Unlit/Transparent Cutout"
+IL_002b: stelem.ref
+IL_002c: dup
+IL_002d: ldc.i4.2
+IL_002e: ldstr "Sprites/Default"
+IL_0033: stelem.ref
+IL_0034: dup
+IL_0035: ldc.i4.3
+IL_0036: ldstr "UI/Default"
+IL_003b: stelem.ref
+IL_003c: dup
+IL_003d: ldc.i4.4
+IL_003e: ldstr "Mobile/Unlit (Supports Lightmap)"
+IL_0043: stelem.ref
+IL_0044: stloc.2
+IL_0045: ldc.i4.0
+IL_0046: stloc.3
+IL_0047: br IL_014e
+IL_004c: ldloc.2
+IL_004d: ldloc.3
+IL_004e: ldelem.ref
+IL_004f: stloc.s V_4
+IL_0051: ldloc.s V_4
+IL_0053: call UnityEngine.Shader UnityEngine.Shader::Find(System.String)
+IL_0058: stloc.s V_5
+IL_005a: ldloc.s V_5
+IL_005c: ldnull
+IL_005d: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0062: brtrue IL_014a
+IL_0067: ldloc.s V_5
+IL_0069: callvirt System.Boolean UnityEngine.Shader::get_isSupported()
+IL_006e: brfalse IL_014a
+IL_0073: ldloc.s V_5
+IL_0075: newobj System.Void UnityEngine.Material::.ctor(UnityEngine.Shader)
+IL_007a: stloc.s V_6
+IL_007c: ldloc.s V_6
+IL_007e: ldstr "Citlali_"
+IL_0083: ldarg.1
+IL_0084: ldfld System.String CitlaliMod.MatData::Name
+IL_0089: call System.String System.String::Concat(System.String,System.String)
+IL_008e: callvirt System.Void UnityEngine.Object::set_name(System.String)
+IL_0093: ldarg.0
+IL_0094: ldarg.3
+IL_0095: ldstr "Avatar_Girl_Catalyst_CitlaliCostumeXia_Hair_Diffuse.png"
+IL_009a: ldarg.1
+IL_009b: ldfld System.Int32 CitlaliMod.MatData::Tex
+IL_00a0: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_00a5: stloc.s V_7
+IL_00a7: ldloc.s V_6
+IL_00a9: ldstr "_MainTex"
+IL_00ae: callvirt System.Boolean UnityEngine.Material::HasProperty(System.String)
+IL_00b3: brfalse.s IL_00c3
+IL_00b5: ldloc.s V_6
+IL_00b7: ldstr "_MainTex"
+IL_00bc: ldloc.s V_7
+IL_00be: callvirt System.Void UnityEngine.Material::SetTexture(System.String,UnityEngine.Texture)
+IL_00c3: ldloc.s V_6
+IL_00c5: ldstr "_Color"
+IL_00ca: callvirt System.Boolean UnityEngine.Material::HasProperty(System.String)
+IL_00cf: brfalse.s IL_00e2
+IL_00d1: ldloc.s V_6
+IL_00d3: ldstr "_Color"
+IL_00d8: call UnityEngine.Color UnityEngine.Color::get_white()
+IL_00dd: callvirt System.Void UnityEngine.Material::SetColor(System.String,UnityEngine.Color)
+IL_00e2: ldloc.s V_6
+IL_00e4: ldstr "_Cull"
+IL_00e9: callvirt System.Boolean UnityEngine.Material::HasProperty(System.String)
+IL_00ee: brfalse.s IL_0101
+IL_00f0: ldloc.s V_6
+IL_00f2: ldstr "_Cull"
+IL_00f7: ldc.r4 0
+IL_00fc: callvirt System.Void UnityEngine.Material::SetFloat(System.String,System.Single)
+IL_0101: ldloc.s V_6
+IL_0103: ldc.i4.s 32
+IL_0105: callvirt System.Void UnityEngine.Object::set_hideFlags(UnityEngine.HideFlags)
+IL_010a: ldsfld BepInEx.Logging.ManualLogSource CitlaliMod.Plugin::L
+IL_010f: ldc.i4.s 35
+IL_0111: ldc.i4.1
+IL_0112: ldloca.s V_9
+IL_0114: newobj System.Void BepInEx.Core.Logging.Interpolation.BepInExInfoLogInterpolatedStringHandler::.ctor(System.Int32,System.Int32,System.Boolean&)
+IL_0119: stloc.s V_8
+IL_011b: ldloc.s V_9
+IL_011d: brfalse.s IL_0140
+IL_011f: ldloc.s V_8
+IL_0121: ldstr "  eye material uses unlit shader '"
+IL_0126: callvirt System.Void BepInEx.Core.Logging.Interpolation.BepInExLogInterpolatedStringHandler::AppendLiteral(System.String)
+IL_012b: ldloc.s V_8
+IL_012d: ldloc.s V_4
+IL_012f: callvirt System.Void BepInEx.Core.Logging.Interpolation.BepInExLogInterpolatedStringHandler::AppendFormatted<System.String>(!!0)
+IL_0134: ldloc.s V_8
+IL_0136: ldstr "'"
+IL_013b: callvirt System.Void BepInEx.Core.Logging.Interpolation.BepInExLogInterpolatedStringHandler::AppendLiteral(System.String)
+IL_0140: ldloc.s V_8
+IL_0142: callvirt System.Void BepInEx.Logging.ManualLogSource::LogInfo(BepInEx.Core.Logging.Interpolation.BepInExInfoLogInterpolatedStringHandler)
+IL_0147: ldloc.s V_6
+IL_0149: ret
+IL_014a: ldloc.3
+IL_014b: ldc.i4.1
+IL_014c: add
+IL_014d: stloc.3
+IL_014e: ldloc.3
+IL_014f: ldloc.2
+IL_0150: ldlen
+IL_0151: conv.i4
+IL_0152: blt IL_004c
+IL_0157: ldsfld BepInEx.Logging.ManualLogSource CitlaliMod.Plugin::L
+IL_015c: ldstr "  no unlit shader available for eye material; falling back to PrimoToon"
+IL_0161: callvirt System.Void BepInEx.Logging.ManualLogSource::LogWarning(System.Object)
+IL_0166: ldarg.2
+IL_0167: newobj System.Void UnityEngine.Material::.ctor(UnityEngine.Shader)
+IL_016c: stloc.0
+IL_016d: ldloc.0
+IL_016e: ldstr "Citlali_"
+IL_0173: ldarg.1
+IL_0174: ldfld System.String CitlaliMod.MatData::Name
+IL_0179: call System.String System.String::Concat(System.String,System.String)
+IL_017e: callvirt System.Void UnityEngine.Object::set_name(System.String)
+IL_0183: ldloc.0
+IL_0184: ldstr "_EnvironmentLightingStrength"
+IL_0189: ldsfld BepInEx.Configuration.ConfigEntry`1<System.Single> CitlaliMod.Plugin::EnvLightStrength
+IL_018e: callvirt !0 BepInEx.Configuration.ConfigEntry`1<System.Single>::get_Value()
+IL_0193: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0198: ldloc.0
+IL_0199: ldstr "_RimLightIntensity"
+IL_019e: ldc.r4 0
+IL_01a3: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_01a8: ldloc.0
+IL_01a9: ldstr "_UseFresnel"
+IL_01ae: ldc.r4 0
+IL_01b3: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_01b8: ldloc.0
+IL_01b9: ldstr "_DayOrNight"
+IL_01be: ldc.r4 0
+IL_01c3: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_01c8: ldloc.0
+IL_01c9: ldstr "_LightArea"
+IL_01ce: ldc.r4 0,55
+IL_01d3: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_01d8: ldloc.0
+IL_01d9: ldstr "_VertexColorLinear"
+IL_01de: ldc.r4 0
+IL_01e3: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_01e8: ldloc.0
+IL_01e9: ldstr "_OutlineType"
+IL_01ee: ldsfld BepInEx.Configuration.ConfigEntry`1<System.Single> CitlaliMod.Plugin::OutlineWidth
+IL_01f3: callvirt !0 BepInEx.Configuration.ConfigEntry`1<System.Single>::get_Value()
+IL_01f8: ldc.r4 0
+IL_01fd: bgt.s IL_0206
+IL_01ff: ldc.r4 0
+IL_0204: br.s IL_020b
+IL_0206: ldc.r4 2
+IL_020b: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0210: ldloc.0
+IL_0211: ldstr "_FallbackOutlines"
+IL_0216: ldc.r4 1
+IL_021b: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0220: ldloc.0
+IL_0221: ldstr "_OutlineWidth"
+IL_0226: ldsfld BepInEx.Configuration.ConfigEntry`1<System.Single> CitlaliMod.Plugin::OutlineWidth
+IL_022b: callvirt !0 BepInEx.Configuration.ConfigEntry`1<System.Single>::get_Value()
+IL_0230: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0235: ldloc.0
+IL_0236: ldstr "_MaxOutlineZOffset"
+IL_023b: ldc.r4 1
+IL_0240: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0245: ldloc.0
+IL_0246: ldstr "_Cull"
+IL_024b: ldc.r4 0
+IL_0250: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0255: ldarg.1
+IL_0256: ldfld System.String CitlaliMod.MatData::Name
+IL_025b: stloc.1
+IL_025c: ldloc.1
+IL_025d: ldstr "Face"
+IL_0262: callvirt System.Boolean System.String::Contains(System.String)
+IL_0267: brtrue.s IL_0279
+IL_0269: ldloc.1
+IL_026a: ldstr "Brow"
+IL_026f: callvirt System.Boolean System.String::Contains(System.String)
+IL_0274: brfalse IL_042f
+IL_0279: ldloc.0
+IL_027a: ldstr "_MainTex"
+IL_027f: ldarg.0
+IL_0280: ldarg.3
+IL_0281: ldstr "Avatar_Girl_Catalyst_CitlaliCostumeXia_Face_Diffuse.png"
+IL_0286: ldarg.1
+IL_0287: ldfld System.Int32 CitlaliMod.MatData::Tex
+IL_028c: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_0291: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_0296: ldloc.0
+IL_0297: ldstr "_LightMapTex"
+IL_029c: ldarg.0
+IL_029d: ldarg.3
+IL_029e: ldstr "Avatar_Girl_Tex_FaceLightmap.png"
+IL_02a3: ldc.i4.m1
+IL_02a4: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_02a9: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_02ae: ldloc.0
+IL_02af: ldstr "_FaceMap"
+IL_02b4: ldarg.0
+IL_02b5: ldarg.3
+IL_02b6: ldstr "Avatar_Tex_Face_Shadow.png"
+IL_02bb: ldc.i4.m1
+IL_02bc: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_02c1: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_02c6: ldloc.0
+IL_02c7: ldstr "_PackedShadowRampTex"
+IL_02cc: ldarg.0
+IL_02cd: ldarg.3
+IL_02ce: ldstr "Avatar_Girl_Catalyst_CitlaliCostumeXia_Body_Shadow_Ramp.png"
+IL_02d3: ldc.i4.m1
+IL_02d4: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_02d9: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_02de: ldloc.0
+IL_02df: ldstr "_UseFaceMapNew"
+IL_02e4: ldc.r4 1
+IL_02e9: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_02ee: ldloc.0
+IL_02ef: ldstr "variant_selector"
+IL_02f4: ldc.r4 1
+IL_02f9: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_02fe: ldloc.0
+IL_02ff: ldstr "_FaceMapSoftness"
+IL_0304: ldc.r4 0,001
+IL_0309: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_030e: ldloc.0
+IL_030f: ldstr "_MaterialID"
+IL_0314: ldc.r4 2
+IL_0319: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_031e: ldloc.0
+IL_031f: ldstr "_UseShadowRamp"
+IL_0324: ldc.r4 1
+IL_0329: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_032e: ldloc.0
+IL_032f: ldstr "_FirstShadowMultColor"
+IL_0334: ldc.r4 0,9765
+IL_0339: ldc.r4 0,8431
+IL_033e: ldc.r4 0,8196
+IL_0343: ldc.r4 1
+IL_0348: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_034d: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0352: ldloc.0
+IL_0353: ldstr "_CoolShadowMultColor"
+IL_0358: ldc.r4 0,9765
+IL_035d: ldc.r4 0,8431
+IL_0362: ldc.r4 0,8196
+IL_0367: ldc.r4 1
+IL_036c: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_0371: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0376: ldloc.0
+IL_0377: ldstr "_headForwardVector"
+IL_037c: ldc.r4 0
+IL_0381: ldc.r4 0
+IL_0386: ldc.r4 1
+IL_038b: ldc.r4 0
+IL_0390: newobj System.Void UnityEngine.Vector4::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_0395: call System.Void CitlaliMod.CitlaliInstance::SetV(UnityEngine.Material,System.String,UnityEngine.Vector4)
+IL_039a: ldloc.0
+IL_039b: ldstr "_headRightVector"
+IL_03a0: ldc.r4 1
+IL_03a5: ldc.r4 0
+IL_03aa: ldc.r4 0
+IL_03af: ldc.r4 0
+IL_03b4: newobj System.Void UnityEngine.Vector4::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_03b9: call System.Void CitlaliMod.CitlaliInstance::SetV(UnityEngine.Material,System.String,UnityEngine.Vector4)
+IL_03be: ldloc.0
+IL_03bf: ldstr "_OutlineType"
+IL_03c4: ldloc.1
+IL_03c5: ldstr "Brow"
+IL_03ca: callvirt System.Boolean System.String::Contains(System.String)
+IL_03cf: brtrue.s IL_03f0
+IL_03d1: ldsfld BepInEx.Configuration.ConfigEntry`1<System.Single> CitlaliMod.Plugin::OutlineWidth
+IL_03d6: callvirt !0 BepInEx.Configuration.ConfigEntry`1<System.Single>::get_Value()
+IL_03db: ldc.r4 0
+IL_03e0: bgt.s IL_03e9
+IL_03e2: ldc.r4 0
+IL_03e7: br.s IL_03f5
+IL_03e9: ldc.r4 2
+IL_03ee: br.s IL_03f5
+IL_03f0: ldc.r4 0
+IL_03f5: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_03fa: ldloc.0
+IL_03fb: ldstr "_OutlineColor"
+IL_0400: ldc.r4 0,5373
+IL_0405: ldc.r4 0,2745
+IL_040a: ldc.r4 0,2745
+IL_040f: ldc.r4 1
+IL_0414: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_0419: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_041e: ldarg.0
+IL_041f: ldfld System.Collections.Generic.List`1<UnityEngine.Material> CitlaliMod.CitlaliInstance::faceMaterials
+IL_0424: ldloc.0
+IL_0425: callvirt System.Void System.Collections.Generic.List`1<UnityEngine.Material>::Add(!0)
+IL_042a: br IL_0bc9
+IL_042f: ldloc.1
+IL_0430: ldstr "Hair"
+IL_0435: callvirt System.Boolean System.String::EndsWith(System.String)
+IL_043a: brtrue.s IL_044c
+IL_043c: ldloc.1
+IL_043d: ldstr "Dress01"
+IL_0442: callvirt System.Boolean System.String::EndsWith(System.String)
+IL_0447: brfalse IL_0702
+IL_044c: ldloc.1
+IL_044d: ldstr "Hair"
+IL_0452: callvirt System.Boolean System.String::EndsWith(System.String)
+IL_0457: stloc.s V_10
+IL_0459: ldloc.0
+IL_045a: ldstr "_MainTex"
+IL_045f: ldarg.0
+IL_0460: ldarg.3
+IL_0461: ldstr "Avatar_Girl_Catalyst_CitlaliCostumeXia_Hair_Diffuse.png"
+IL_0466: ldarg.1
+IL_0467: ldfld System.Int32 CitlaliMod.MatData::Tex
+IL_046c: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_0471: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_0476: ldloc.0
+IL_0477: ldstr "_LightMapTex"
+IL_047c: ldarg.0
+IL_047d: ldarg.3
+IL_047e: ldstr "Avatar_Girl_Catalyst_CitlaliCostumeXia_Hair_Lightmap.png"
+IL_0483: ldc.i4.m1
+IL_0484: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_0489: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_048e: ldloc.0
+IL_048f: ldstr "_BumpMap"
+IL_0494: ldarg.0
+IL_0495: ldarg.3
+IL_0496: ldstr "Avatar_Girl_Catalyst_CitlaliCostumeXia_Hair_Normalmap.png"
+IL_049b: ldc.i4.m1
+IL_049c: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_04a1: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_04a6: ldloc.0
+IL_04a7: ldstr "_PackedShadowRampTex"
+IL_04ac: ldarg.0
+IL_04ad: ldarg.3
+IL_04ae: ldstr "Avatar_Girl_Catalyst_CitlaliCostumeXia_Hair_Shadow_Ramp.png"
+IL_04b3: ldc.i4.m1
+IL_04b4: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_04b9: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_04be: ldloc.0
+IL_04bf: ldstr "_MTMap"
+IL_04c4: ldarg.0
+IL_04c5: ldarg.3
+IL_04c6: ldstr "Avatar_Tex_Leather_Reflectmap.png"
+IL_04cb: ldc.i4.m1
+IL_04cc: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_04d1: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_04d6: ldloc.0
+IL_04d7: ldstr "_MTSpecularRamp"
+IL_04dc: ldarg.0
+IL_04dd: ldarg.3
+IL_04de: ldstr "Avatar_Tex_Specular_Ramp.png"
+IL_04e3: ldc.i4.m1
+IL_04e4: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_04e9: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_04ee: ldloc.0
+IL_04ef: ldstr "_UseFaceMapNew"
+IL_04f4: ldc.r4 0
+IL_04f9: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_04fe: ldloc.0
+IL_04ff: ldstr "_UseBumpMap"
+IL_0504: ldloc.s V_10
+IL_0506: brtrue.s IL_050f
+IL_0508: ldc.r4 0
+IL_050d: br.s IL_0514
+IL_050f: ldc.r4 1
+IL_0514: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0519: ldloc.0
+IL_051a: ldstr "_BumpScale"
+IL_051f: ldc.r4 0,2
+IL_0524: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0529: ldloc.0
+IL_052a: ldstr "_UseShadowRamp"
+IL_052f: ldc.r4 1
+IL_0534: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0539: ldloc.0
+IL_053a: ldstr "_ShadowRampWidth"
+IL_053f: ldc.r4 0,5
+IL_0544: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0549: ldloc.0
+IL_054a: ldstr "_UseLightMapColorAO"
+IL_054f: ldc.r4 1
+IL_0554: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0559: ldloc.0
+IL_055a: ldstr "_UseVertexColorAO"
+IL_055f: ldc.r4 1
+IL_0564: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0569: ldloc.0
+IL_056a: ldstr "_MetalMaterial"
+IL_056f: ldloc.s V_10
+IL_0571: brtrue.s IL_057a
+IL_0573: ldc.r4 0
+IL_0578: br.s IL_057f
+IL_057a: ldc.r4 1
+IL_057f: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0584: ldloc.0
+IL_0585: ldstr "_MTUseSpecularRamp"
+IL_058a: ldc.r4 1
+IL_058f: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0594: ldloc.0
+IL_0595: ldstr "_Shininess"
+IL_059a: ldc.r4 10
+IL_059f: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_05a4: ldloc.0
+IL_05a5: ldstr "_Shininess2"
+IL_05aa: ldc.r4 1,2
+IL_05af: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_05b4: ldloc.0
+IL_05b5: ldstr "_SpecMulti"
+IL_05ba: ldc.r4 1
+IL_05bf: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_05c4: ldloc.0
+IL_05c5: ldstr "_SpecMulti2"
+IL_05ca: ldc.r4 0,325
+IL_05cf: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_05d4: ldloc.0
+IL_05d5: ldstr "_SpecularColor"
+IL_05da: ldc.r4 0,5662
+IL_05df: ldc.r4 0,5662
+IL_05e4: ldc.r4 0,5662
+IL_05e9: ldc.r4 1
+IL_05ee: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_05f3: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_05f8: ldloc.0
+IL_05f9: ldstr "_UseMaterial2"
+IL_05fe: ldc.r4 1
+IL_0603: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0608: ldloc.0
+IL_0609: ldstr "_UseMaterial3"
+IL_060e: ldc.r4 1
+IL_0613: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0618: ldloc.0
+IL_0619: ldstr "_UseMaterial4"
+IL_061e: ldloc.s V_10
+IL_0620: brtrue.s IL_0629
+IL_0622: ldc.r4 0
+IL_0627: br.s IL_062e
+IL_0629: ldc.r4 1
+IL_062e: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0633: ldloc.0
+IL_0634: ldstr "_UseMaterial5"
+IL_0639: ldc.r4 1
+IL_063e: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0643: ldloc.0
+IL_0644: call System.Void CitlaliMod.CitlaliInstance::ApplyShadowPalette(UnityEngine.Material)
+IL_0649: ldloc.0
+IL_064a: ldstr "_OutlineColor"
+IL_064f: ldc.r4 0,25
+IL_0654: ldc.r4 0,18
+IL_0659: ldc.r4 0,28
+IL_065e: ldc.r4 1
+IL_0663: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_0668: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_066d: ldloc.0
+IL_066e: ldstr "_OutlineColor2"
+IL_0673: ldc.r4 0,5882
+IL_0678: ldc.r4 0,2667
+IL_067d: ldc.r4 0,4471
+IL_0682: ldc.r4 1
+IL_0687: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_068c: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0691: ldloc.0
+IL_0692: ldstr "_OutlineColor3"
+IL_0697: ldc.r4 0,3608
+IL_069c: ldc.r4 0,251
+IL_06a1: ldc.r4 0,1725
+IL_06a6: ldc.r4 1
+IL_06ab: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_06b0: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_06b5: ldloc.0
+IL_06b6: ldstr "_OutlineColor4"
+IL_06bb: ldc.r4 0,1892
+IL_06c0: ldc.r4 0,1841
+IL_06c5: ldc.r4 0,386
+IL_06ca: ldc.r4 1
+IL_06cf: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_06d4: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_06d9: ldloc.0
+IL_06da: ldstr "_OutlineColor5"
+IL_06df: ldc.r4 0,5373
+IL_06e4: ldc.r4 0,2745
+IL_06e9: ldc.r4 0,2745
+IL_06ee: ldc.r4 1
+IL_06f3: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_06f8: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_06fd: br IL_0bc9
+IL_0702: ldloc.1
+IL_0703: ldstr "Body"
+IL_0708: callvirt System.Boolean System.String::EndsWith(System.String)
+IL_070d: brtrue.s IL_071f
+IL_070f: ldloc.1
+IL_0710: ldstr "Dress"
+IL_0715: callvirt System.Boolean System.String::EndsWith(System.String)
+IL_071a: brfalse IL_0a19
+IL_071f: ldloc.1
+IL_0720: ldstr "Body"
+IL_0725: callvirt System.Boolean System.String::EndsWith(System.String)
+IL_072a: stloc.s V_11
+IL_072c: ldloc.0
+IL_072d: ldstr "_MainTex"
+IL_0732: ldarg.0
+IL_0733: ldarg.3
+IL_0734: ldstr "Avatar_Girl_Catalyst_CitlaliCostumeXia_Body_Diffuse.png"
+IL_0739: ldarg.1
+IL_073a: ldfld System.Int32 CitlaliMod.MatData::Tex
+IL_073f: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_0744: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_0749: ldloc.0
+IL_074a: ldstr "_LightMapTex"
+IL_074f: ldarg.0
+IL_0750: ldarg.3
+IL_0751: ldstr "Avatar_Girl_Catalyst_CitlaliCostumeXia_Body_Lightmap.png"
+IL_0756: ldc.i4.m1
+IL_0757: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_075c: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_0761: ldloc.0
+IL_0762: ldstr "_BumpMap"
+IL_0767: ldarg.0
+IL_0768: ldarg.3
+IL_0769: ldstr "Avatar_Girl_Catalyst_CitlaliCostumeXia_Body_Normalmap.png"
+IL_076e: ldc.i4.m1
+IL_076f: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_0774: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_0779: ldloc.0
+IL_077a: ldstr "_PackedShadowRampTex"
+IL_077f: ldarg.0
+IL_0780: ldarg.3
+IL_0781: ldstr "Avatar_Girl_Catalyst_CitlaliCostumeXia_Body_Shadow_Ramp.png"
+IL_0786: ldc.i4.m1
+IL_0787: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_078c: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_0791: ldloc.0
+IL_0792: ldstr "_MTMap"
+IL_0797: ldarg.0
+IL_0798: ldarg.3
+IL_0799: ldstr "Avatar_Tex_Leather_Reflectmap.png"
+IL_079e: ldc.i4.m1
+IL_079f: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_07a4: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_07a9: ldloc.0
+IL_07aa: ldstr "_MTSpecularRamp"
+IL_07af: ldarg.0
+IL_07b0: ldarg.3
+IL_07b1: ldstr "Avatar_Tex_Specular_Ramp.png"
+IL_07b6: ldc.i4.m1
+IL_07b7: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_07bc: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_07c1: ldloc.0
+IL_07c2: ldstr "_UseFaceMapNew"
+IL_07c7: ldc.r4 0
+IL_07cc: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_07d1: ldloc.0
+IL_07d2: ldstr "_UseWeapon"
+IL_07d7: ldc.r4 0
+IL_07dc: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_07e1: ldloc.0
+IL_07e2: ldstr "_UseBumpMap"
+IL_07e7: ldc.r4 1
+IL_07ec: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_07f1: ldloc.0
+IL_07f2: ldstr "_BumpScale"
+IL_07f7: ldc.r4 0,2
+IL_07fc: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0801: ldloc.0
+IL_0802: ldstr "_UseShadowRamp"
+IL_0807: ldc.r4 1
+IL_080c: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0811: ldloc.0
+IL_0812: ldstr "_ShadowRampWidth"
+IL_0817: ldc.r4 1
+IL_081c: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0821: ldloc.0
+IL_0822: ldstr "_UseLightMapColorAO"
+IL_0827: ldc.r4 1
+IL_082c: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0831: ldloc.0
+IL_0832: ldstr "_UseVertexColorAO"
+IL_0837: ldc.r4 1
+IL_083c: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0841: ldloc.0
+IL_0842: ldstr "_MetalMaterial"
+IL_0847: ldloc.s V_11
+IL_0849: brtrue.s IL_0852
+IL_084b: ldc.r4 0
+IL_0850: br.s IL_0857
+IL_0852: ldc.r4 1
+IL_0857: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_085c: ldloc.0
+IL_085d: ldstr "_MTUseSpecularRamp"
+IL_0862: ldc.r4 1
+IL_0867: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_086c: ldloc.0
+IL_086d: ldstr "_MTMapBrightness"
+IL_0872: ldc.r4 3
+IL_0877: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_087c: ldloc.0
+IL_087d: ldstr "_MTShininess"
+IL_0882: ldc.r4 4
+IL_0887: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_088c: ldloc.0
+IL_088d: ldstr "_MTSpecularScale"
+IL_0892: ldc.r4 1
+IL_0897: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_089c: ldloc.0
+IL_089d: ldstr "_MTSharpLayerOffset"
+IL_08a2: ldc.r4 0,95
+IL_08a7: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_08ac: ldloc.0
+IL_08ad: ldstr "_MTMapDarkColor"
+IL_08b2: ldc.r4 0,8157
+IL_08b7: ldc.r4 0,749
+IL_08bc: ldc.r4 0,7725
+IL_08c1: ldc.r4 1
+IL_08c6: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_08cb: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_08d0: ldloc.0
+IL_08d1: ldstr "_MTMapLightColor"
+IL_08d6: call UnityEngine.Color UnityEngine.Color::get_white()
+IL_08db: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_08e0: ldloc.0
+IL_08e1: ldstr "_MTShadowMultiColor"
+IL_08e6: ldc.r4 0,8
+IL_08eb: ldc.r4 0,8
+IL_08f0: ldc.r4 0,8
+IL_08f5: ldc.r4 0,8
+IL_08fa: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_08ff: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0904: ldloc.0
+IL_0905: ldstr "_UseMaterial2"
+IL_090a: ldloc.s V_11
+IL_090c: brtrue.s IL_0915
+IL_090e: ldc.r4 0
+IL_0913: br.s IL_091a
+IL_0915: ldc.r4 1
+IL_091a: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_091f: ldloc.0
+IL_0920: ldstr "_UseMaterial3"
+IL_0925: ldloc.s V_11
+IL_0927: brtrue.s IL_0930
+IL_0929: ldc.r4 0
+IL_092e: br.s IL_0935
+IL_0930: ldc.r4 1
+IL_0935: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_093a: ldloc.0
+IL_093b: ldstr "_UseMaterial4"
+IL_0940: ldc.r4 1
+IL_0945: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_094a: ldloc.0
+IL_094b: ldstr "_UseMaterial5"
+IL_0950: ldc.r4 0
+IL_0955: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_095a: ldloc.0
+IL_095b: call System.Void CitlaliMod.CitlaliInstance::ApplyShadowPalette(UnityEngine.Material)
+IL_0960: ldloc.0
+IL_0961: ldstr "_OutlineColor"
+IL_0966: ldc.r4 0,15
+IL_096b: ldc.r4 0,12
+IL_0970: ldc.r4 0,18
+IL_0975: ldc.r4 1
+IL_097a: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_097f: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0984: ldloc.0
+IL_0985: ldstr "_OutlineColor2"
+IL_098a: ldc.r4 0,267
+IL_098f: ldc.r4 0,287
+IL_0994: ldc.r4 0,382
+IL_0999: ldc.r4 1
+IL_099e: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_09a3: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_09a8: ldloc.0
+IL_09a9: ldstr "_OutlineColor3"
+IL_09ae: ldc.r4 0,3608
+IL_09b3: ldc.r4 0,251
+IL_09b8: ldc.r4 0,1725
+IL_09bd: ldc.r4 1
+IL_09c2: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_09c7: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_09cc: ldloc.0
+IL_09cd: ldstr "_OutlineColor4"
+IL_09d2: ldc.r4 0,2396
+IL_09d7: ldc.r4 0,2689
+IL_09dc: ldc.r4 0,522
+IL_09e1: ldc.r4 1
+IL_09e6: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_09eb: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_09f0: ldloc.0
+IL_09f1: ldstr "_OutlineColor5"
+IL_09f6: ldc.r4 0,6118
+IL_09fb: ldc.r4 0,4196
+IL_0a00: ldc.r4 0,4039
+IL_0a05: ldc.r4 1
+IL_0a0a: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_0a0f: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0a14: br IL_0bc9
+IL_0a19: ldloc.1
+IL_0a1a: ldstr "eye"
+IL_0a1f: ldc.i4.5
+IL_0a20: callvirt System.Boolean System.String::Equals(System.String,System.StringComparison)
+IL_0a25: brfalse IL_0af4
+IL_0a2a: ldloc.0
+IL_0a2b: ldstr "_MainTex"
+IL_0a30: ldarg.0
+IL_0a31: ldarg.3
+IL_0a32: ldstr "Avatar_Girl_Catalyst_CitlaliCostumeXia_Hair_Diffuse.png"
+IL_0a37: ldarg.1
+IL_0a38: ldfld System.Int32 CitlaliMod.MatData::Tex
+IL_0a3d: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_0a42: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_0a47: ldloc.0
+IL_0a48: ldstr "_LightMapTex"
+IL_0a4d: ldarg.0
+IL_0a4e: ldarg.3
+IL_0a4f: ldstr "Avatar_Girl_Catalyst_CitlaliCostumeXia_Hair_Lightmap.png"
+IL_0a54: ldc.i4.m1
+IL_0a55: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_0a5a: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_0a5f: ldloc.0
+IL_0a60: ldstr "_UseFaceMapNew"
+IL_0a65: ldc.r4 0
+IL_0a6a: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0a6f: ldloc.0
+IL_0a70: ldstr "_UseShadowRamp"
+IL_0a75: ldc.r4 0
+IL_0a7a: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0a7f: ldloc.0
+IL_0a80: ldstr "_UseLightMapColorAO"
+IL_0a85: ldc.r4 0
+IL_0a8a: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0a8f: ldloc.0
+IL_0a90: ldstr "_UseVertexColorAO"
+IL_0a95: ldc.r4 0
+IL_0a9a: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0a9f: ldloc.0
+IL_0aa0: ldstr "_MetalMaterial"
+IL_0aa5: ldc.r4 0
+IL_0aaa: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0aaf: ldloc.0
+IL_0ab0: ldstr "_MTUseSpecularRamp"
+IL_0ab5: ldc.r4 0
+IL_0aba: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0abf: ldloc.0
+IL_0ac0: ldstr "_FirstShadowMultColor"
+IL_0ac5: call UnityEngine.Color UnityEngine.Color::get_white()
+IL_0aca: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0acf: ldloc.0
+IL_0ad0: ldstr "_CoolShadowMultColor"
+IL_0ad5: call UnityEngine.Color UnityEngine.Color::get_white()
+IL_0ada: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0adf: ldloc.0
+IL_0ae0: ldstr "_OutlineType"
+IL_0ae5: ldc.r4 0
+IL_0aea: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0aef: br IL_0bc9
+IL_0af4: ldloc.0
+IL_0af5: ldstr "_MainTex"
+IL_0afa: ldarg.0
+IL_0afb: ldarg.3
+IL_0afc: ldstr "WineBottle_lambert1_BaseColor.png"
+IL_0b01: ldarg.1
+IL_0b02: ldfld System.Int32 CitlaliMod.MatData::Tex
+IL_0b07: call UnityEngine.Texture2D CitlaliMod.CitlaliInstance::GetTex(UnityEngine.Texture2D[],System.String,System.Int32)
+IL_0b0c: call System.Void CitlaliMod.CitlaliInstance::SetT(UnityEngine.Material,System.String,UnityEngine.Texture2D)
+IL_0b11: ldloc.0
+IL_0b12: ldstr "_UseFaceMapNew"
+IL_0b17: ldc.r4 0
+IL_0b1c: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0b21: ldloc.0
+IL_0b22: ldstr "_UseShadowRamp"
+IL_0b27: ldc.r4 0
+IL_0b2c: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0b31: ldloc.0
+IL_0b32: ldstr "_UseLightMapColorAO"
+IL_0b37: ldc.r4 0
+IL_0b3c: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0b41: ldloc.0
+IL_0b42: ldstr "_UseVertexColorAO"
+IL_0b47: ldc.r4 0
+IL_0b4c: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0b51: ldloc.0
+IL_0b52: ldstr "_MetalMaterial"
+IL_0b57: ldc.r4 0
+IL_0b5c: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0b61: ldloc.0
+IL_0b62: ldstr "_MTUseSpecularRamp"
+IL_0b67: ldc.r4 0
+IL_0b6c: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0b71: ldloc.0
+IL_0b72: ldstr "_FirstShadowMultColor"
+IL_0b77: ldc.r4 0,85
+IL_0b7c: ldc.r4 0,85
+IL_0b81: ldc.r4 0,9
+IL_0b86: ldc.r4 1
+IL_0b8b: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_0b90: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0b95: ldloc.0
+IL_0b96: ldstr "_CoolShadowMultColor"
+IL_0b9b: ldc.r4 0,85
+IL_0ba0: ldc.r4 0,85
+IL_0ba5: ldc.r4 0,9
+IL_0baa: ldc.r4 1
+IL_0baf: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+IL_0bb4: call System.Void CitlaliMod.CitlaliInstance::SetC(UnityEngine.Material,System.String,UnityEngine.Color)
+IL_0bb9: ldloc.0
+IL_0bba: ldstr "_OutlineType"
+IL_0bbf: ldc.r4 0
+IL_0bc4: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0bc9: ldsfld BepInEx.Configuration.ConfigEntry`1<System.String> CitlaliMod.Plugin::DebugView
+IL_0bce: callvirt !0 BepInEx.Configuration.ConfigEntry`1<System.String>::get_Value()
+IL_0bd3: call System.Boolean System.String::IsNullOrEmpty(System.String)
+IL_0bd8: brtrue.s IL_0bef
+IL_0bda: ldloc.0
+IL_0bdb: ldsfld BepInEx.Configuration.ConfigEntry`1<System.String> CitlaliMod.Plugin::DebugView
+IL_0be0: callvirt !0 BepInEx.Configuration.ConfigEntry`1<System.String>::get_Value()
+IL_0be5: ldc.r4 1
+IL_0bea: call System.Void CitlaliMod.CitlaliInstance::SetF(UnityEngine.Material,System.String,System.Single)
+IL_0bef: ldloc.0
+IL_0bf0: ldc.i4.s 32
+IL_0bf2: callvirt System.Void UnityEngine.Object::set_hideFlags(UnityEngine.HideFlags)
+IL_0bf7: ldloc.0
+IL_0bf8: ret

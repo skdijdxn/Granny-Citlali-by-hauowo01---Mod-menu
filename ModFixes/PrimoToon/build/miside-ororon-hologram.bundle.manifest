@@ -1,0 +1,26 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.2.2f1
+CRC: 753622783
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: aa51c28000c5c96a51c3705dd1120cf9
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 4afb0d898c1c22a5e88248733bd69457
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 095709c83070d9d8ad17ce16b220d00b
+HashAppended: 0
+ClassTypes:
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/OroronHologram/WhiteHologram.mat
+- Assets/OroronHologram/SignCutout.shader
+- Assets/OroronHologram/WhiteHologram.shader
+- Assets/OroronHologram/SignCutout.mat
+Dependencies: []

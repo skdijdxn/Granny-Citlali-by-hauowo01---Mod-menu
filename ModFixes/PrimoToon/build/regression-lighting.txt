@@ -1,0 +1,8 @@
+Production sphere, native moving spotlight, no directional light
+RED control without ForwardAdd ignores spotlight movement, difference=0,000000.
+Left side advantage=0,137136, right side advantage=0,137002
+PASS actual spotlight moves the lit side across surface normals.
+PASS native blocker shadow received, maximum darkening=0,445873.
+PASS PrimoToon casts native shadow onto Standard receiver, darkening=0,195309, changed pixels=3371.
+PASS native Point moves lit side, advantages=0,116112/0,116197.
+PASS native Directional moves lit side, advantages=0,040154/0,040173.

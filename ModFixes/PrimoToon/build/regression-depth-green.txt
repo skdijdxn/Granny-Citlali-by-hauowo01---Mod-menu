@@ -1,0 +1,8 @@
+Actual PrimoToon ForwardBase occlusion: transparent green quad behind red opaque model, rendered afterward.
+ZWrite=0: RGBA(0.500000, 0.500000, 0.000000, 0.750000)
+ZWrite=1: RGBA(1.000000, 0.000000, 0.000000, 1.000000)
+ShadowCaster while material ZWrite=0: RGBA(0.000000, 0.000000, 0.000000, 0.000000)
+Unity Unlit/Color control: RGBA(1.000000, 0.000000, 0.000000, 1.000000)
+ReversedZ=True
+PASS RED reproduction with ZWrite=0; PASS opaque occlusion with ZWrite=1.
+PASS ShadowCaster always writes depth independently of material ForwardBase setting.
