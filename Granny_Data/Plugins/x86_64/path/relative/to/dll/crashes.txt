@@ -1,0 +1,161 @@
+[2026/11/07 - 06:22:31]
+Unhandled exception:
+  code: 0xc0000005
+  @address = 0x00007FFB05B0D458
+*********** Stack trace ***********
+[frame 15]: 0x00007FFB05B0D458 | mono_type_size
+[frame 14]: 0x00007FFB04150AD6 | il2cpp_runtime_class_init
+[frame 13]: 0x00007FFB04150599 | il2cpp_runtime_class_init
+[frame 12]: 0x00007FFB06EC3EAF | <unknown function>
+[frame 11]: 0x00007FFB06EC4718 | <unknown function>
+[frame 10]: 0x00007FFB06EC59DF | <unknown function>
+[frame 9]: 0x00007FFB06B24D23 | <unknown function>
+[frame 8]: 0x00007FFB06CCB2E7 | <unknown function>
+[frame 7]: 0x00007FFB06CCB410 | <unknown function>
+[frame 6]: 0x00007FFB06F3ABE5 | <unknown function>
+[frame 5]: 0x00007FFB06F3D52B | <unknown function>
+[frame 4]: 0x00007FFB06F4040E | <unknown function>
+[frame 3]: 0x00007FFB06F4066B | UnityMain
+[frame 2]: 0x00007FF753EF11F6 | <unknown function>
+[frame 1]: 0x00007FFC1F21CD87 | BaseThreadInitThunk
+[frame 0]: 0x00007FFC210ACAEC | RtlUserThreadStart
+**********************************
+
+[2026/11/07 - 06:25:11]
+Unhandled exception:
+  code: 0xc0000005
+  @address = 0x00007FFB05B0D458
+*********** Stack trace ***********
+[frame 15]: 0x00007FFB05B0D458 | mono_type_size
+[frame 14]: 0x00007FFB04150AD6 | il2cpp_runtime_class_init
+[frame 13]: 0x00007FFB04150599 | il2cpp_runtime_class_init
+[frame 12]: 0x00007FFB06EC3EAF | <unknown function>
+[frame 11]: 0x00007FFB06EC4718 | <unknown function>
+[frame 10]: 0x00007FFB06EC59DF | <unknown function>
+[frame 9]: 0x00007FFB06B24D23 | <unknown function>
+[frame 8]: 0x00007FFB06CCB2E7 | <unknown function>
+[frame 7]: 0x00007FFB06CCB410 | <unknown function>
+[frame 6]: 0x00007FFB06F3ABE5 | <unknown function>
+[frame 5]: 0x00007FFB06F3D52B | <unknown function>
+[frame 4]: 0x00007FFB06F4040E | <unknown function>
+[frame 3]: 0x00007FFB06F4066B | UnityMain
+[frame 2]: 0x00007FF753EF11F6 | <unknown function>
+[frame 1]: 0x00007FFC1F21CD87 | BaseThreadInitThunk
+[frame 0]: 0x00007FFC210ACAEC | RtlUserThreadStart
+**********************************
+
+[2026/11/07 - 06:25:26]
+Unhandled exception:
+  code: 0xc0000005
+  @address = 0x00007FFB05B0D458
+*********** Stack trace ***********
+[frame 15]: 0x00007FFB05B0D458 | mono_type_size
+[frame 14]: 0x00007FFB04150AD6 | il2cpp_runtime_class_init
+[frame 13]: 0x00007FFB04150599 | il2cpp_runtime_class_init
+[frame 12]: 0x00007FFB06EC3EAF | <unknown function>
+[frame 11]: 0x00007FFB06EC4718 | <unknown function>
+[frame 10]: 0x00007FFB06EC59DF | <unknown function>
+[frame 9]: 0x00007FFB06B24D23 | <unknown function>
+[frame 8]: 0x00007FFB06CCB2E7 | <unknown function>
+[frame 7]: 0x00007FFB06CCB410 | <unknown function>
+[frame 6]: 0x00007FFB06F3ABE5 | <unknown function>
+[frame 5]: 0x00007FFB06F3D52B | <unknown function>
+[frame 4]: 0x00007FFB06F4040E | <unknown function>
+[frame 3]: 0x00007FFB06F4066B | UnityMain
+[frame 2]: 0x00007FF753EF11F6 | <unknown function>
+[frame 1]: 0x00007FFC1F21CD87 | BaseThreadInitThunk
+[frame 0]: 0x00007FFC210ACAEC | RtlUserThreadStart
+**********************************
+
+[2026/11/07 - 06:32:55]
+Unhandled exception:
+  code: 0xc0000005
+  @address = 0x00007FFB05B0D49E
+*********** Stack trace ***********
+[frame 15]: 0x00007FFB05B0D49E | mono_type_size
+[frame 14]: 0x00007FFB04150AD6 | il2cpp_runtime_class_init
+[frame 13]: 0x00007FFB04150599 | il2cpp_runtime_class_init
+[frame 12]: 0x00007FFB06EC3EAF | <unknown function>
+[frame 11]: 0x00007FFB06EC4718 | <unknown function>
+[frame 10]: 0x00007FFB06EC59DF | <unknown function>
+[frame 9]: 0x00007FFB06B24D23 | <unknown function>
+[frame 8]: 0x00007FFB06CCB2E7 | <unknown function>
+[frame 7]: 0x00007FFB06CCB410 | <unknown function>
+[frame 6]: 0x00007FFB06F3ABE5 | <unknown function>
+[frame 5]: 0x00007FFB06F3D52B | <unknown function>
+[frame 4]: 0x00007FFB06F4040E | <unknown function>
+[frame 3]: 0x00007FFB06F4066B | UnityMain
+[frame 2]: 0x00007FF753EF11F6 | <unknown function>
+[frame 1]: 0x00007FFC1F21CD87 | BaseThreadInitThunk
+[frame 0]: 0x00007FFC210ACAEC | RtlUserThreadStart
+**********************************
+
+[2026/11/07 - 06:33:25]
+Unhandled exception:
+  code: 0xc0000005
+  @address = 0x00007FFB05B0D49E
+*********** Stack trace ***********
+[frame 15]: 0x00007FFB05B0D49E | mono_type_size
+[frame 14]: 0x00007FFB04150AD6 | il2cpp_runtime_class_init
+[frame 13]: 0x00007FFB04150599 | il2cpp_runtime_class_init
+[frame 12]: 0x00007FFB06EC3EAF | <unknown function>
+[frame 11]: 0x00007FFB06EC4718 | <unknown function>
+[frame 10]: 0x00007FFB06EC59DF | <unknown function>
+[frame 9]: 0x00007FFB06B24D23 | <unknown function>
+[frame 8]: 0x00007FFB06CCB2E7 | <unknown function>
+[frame 7]: 0x00007FFB06CCB410 | <unknown function>
+[frame 6]: 0x00007FFB06F3ABE5 | <unknown function>
+[frame 5]: 0x00007FFB06F3D52B | <unknown function>
+[frame 4]: 0x00007FFB06F4040E | <unknown function>
+[frame 3]: 0x00007FFB06F4066B | UnityMain
+[frame 2]: 0x00007FF753EF11F6 | <unknown function>
+[frame 1]: 0x00007FFC1F21CD87 | BaseThreadInitThunk
+[frame 0]: 0x00007FFC210ACAEC | RtlUserThreadStart
+**********************************
+
+[2026/11/07 - 06:33:45]
+Unhandled exception:
+  code: 0xc0000005
+  @address = 0x00007FFB05B0D49E
+*********** Stack trace ***********
+[frame 15]: 0x00007FFB05B0D49E | mono_type_size
+[frame 14]: 0x00007FFB04150AD6 | il2cpp_runtime_class_init
+[frame 13]: 0x00007FFB04150599 | il2cpp_runtime_class_init
+[frame 12]: 0x00007FFB06EC3EAF | <unknown function>
+[frame 11]: 0x00007FFB06EC4718 | <unknown function>
+[frame 10]: 0x00007FFB06EC59DF | <unknown function>
+[frame 9]: 0x00007FFB06B24D23 | <unknown function>
+[frame 8]: 0x00007FFB06CCB2E7 | <unknown function>
+[frame 7]: 0x00007FFB06CCB410 | <unknown function>
+[frame 6]: 0x00007FFB06F3ABE5 | <unknown function>
+[frame 5]: 0x00007FFB06F3D52B | <unknown function>
+[frame 4]: 0x00007FFB06F4040E | <unknown function>
+[frame 3]: 0x00007FFB06F4066B | UnityMain
+[frame 2]: 0x00007FF753EF11F6 | <unknown function>
+[frame 1]: 0x00007FFC1F21CD87 | BaseThreadInitThunk
+[frame 0]: 0x00007FFC210ACAEC | RtlUserThreadStart
+**********************************
+
+[2026/11/07 - 06:38:46]
+Unhandled exception:
+  code: 0xc0000005
+  @address = 0x00007FFB05B0D49E
+*********** Stack trace ***********
+[frame 15]: 0x00007FFB05B0D49E | mono_type_size
+[frame 14]: 0x00007FFB04150AD6 | il2cpp_runtime_class_init
+[frame 13]: 0x00007FFB04150599 | il2cpp_runtime_class_init
+[frame 12]: 0x00007FFB06EC3EAF | <unknown function>
+[frame 11]: 0x00007FFB06EC4718 | <unknown function>
+[frame 10]: 0x00007FFB06EC59DF | <unknown function>
+[frame 9]: 0x00007FFB06B24D23 | <unknown function>
+[frame 8]: 0x00007FFB06CCB2E7 | <unknown function>
+[frame 7]: 0x00007FFB06CCB410 | <unknown function>
+[frame 6]: 0x00007FFB06F3ABE5 | <unknown function>
+[frame 5]: 0x00007FFB06F3D52B | <unknown function>
+[frame 4]: 0x00007FFB06F4040E | <unknown function>
+[frame 3]: 0x00007FFB06F4066B | UnityMain
+[frame 2]: 0x00007FF753EF11F6 | <unknown function>
+[frame 1]: 0x00007FFC1F21CD87 | BaseThreadInitThunk
+[frame 0]: 0x00007FFC210ACAEC | RtlUserThreadStart
+**********************************
+
