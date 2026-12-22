@@ -13,7 +13,7 @@ using UnityStandardAssets.Characters.FirstPerson;
 
 namespace CitlaliMenu
 {
-    [BepInPlugin("com.citlali.menu", "Citlali Menu", "3.0.0")]
+    [BepInPlugin("com.citlali.menu", "Citlali Menu", "4.0.0")]
     [BepInDependency("com.citlali.misidevisuals", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.citlali.grannymod", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class MenuPlugin : BasePlugin
@@ -25,7 +25,7 @@ namespace CitlaliMenu
             Notes.Start();
             Hooks.Install(new Harmony("com.citlali.menu"));
             AddComponent<MenuBehaviour>();
-            Log.LogInfo("Citlali Menu ready. Press B to open it.");
+            Log.LogInfo("Citlali Menu ready. Press J to open it.");
         }
     }
 
@@ -35,7 +35,7 @@ namespace CitlaliMenu
         private static string path;
         internal static void Start()
         {
-            try { path = Path.Combine(Paths.PluginPath, "CitlaliMenu", "menu-log.txt"); File.WriteAllText(path, "Citlali Menu 3.0.0 " + DateTime.Now + "\n"); }
+            try { path = Path.Combine(Paths.PluginPath, "CitlaliMenu", "menu-log.txt"); File.WriteAllText(path, "Citlali Menu 4.0.0 " + DateTime.Now + "\n"); }
             catch { path = null; }
         }
         internal static void Add(string s)
@@ -160,7 +160,7 @@ namespace CitlaliMenu
     }
 
     // Read-only peeks at internals of the visuals mod (its font, emoji pack and La Peace rig).
-    internal static class Access
+    internal static partial class Access
     {
         private const BindingFlags Any = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
         private static readonly Dictionary<string, Type> types = new Dictionary<string, Type>();
@@ -251,7 +251,7 @@ namespace CitlaliMenu
         public void OnGUI() { if (core != null) core.Safe("gui", core.OnGUI); }
     }
 
-    internal sealed class Core : IHost
+    internal sealed partial class Core : IHost
     {
         internal static bool MenuOpen;
         private readonly Menu menu = new Menu();
@@ -291,11 +291,12 @@ namespace CitlaliMenu
             var scene = SceneManager.GetActiveScene();
             if (scene.handle != sceneHandle) OnScene(scene);
 
-            if (Input.GetKeyDown(KeyCode.B)) SetOpen(!menu.Open);
+            if (Input.GetKeyDown(KeyCode.J)) SetOpen(!menu.Open);
             pressed |= Input.GetMouseButtonDown(0);
             rightPressed |= Input.GetMouseButtonDown(1);
             wheel += Input.mouseScrollDelta.y;
 
+            Safe("mute", TickMute);
             if (!inGame) return;
             if (Time.unscaledTime >= nextRefs) { nextRefs = Time.unscaledTime + 0.5f; Safe("refs", FindRefs); }
             Safe("god", TickGod);
@@ -308,6 +309,10 @@ namespace CitlaliMenu
             Safe("hands", TickHands);
             Safe("queue", TickQueue);
             Safe("world", TickWorld);
+            Safe("auto", TickAuto);
+            Safe("doors", TickDoors);
+            Safe("keepout", TickKeepOut);
+            Safe("misc", TickMisc);
             Safe("scan", ScanItems);
             Safe("notes", TickNotes);
         }
@@ -348,7 +353,13 @@ namespace CitlaliMenu
             pressed = rightPressed = false; wheel = 0f;
             try
             {
-                if (inGame) { Safe("esp", DrawEsp); Safe("radar", DrawRadar); }
+                bool ending = inGame && Access.EndingPlaying();
+                menu.Quiet = ending;
+                if (inGame && !ending)
+                {
+                    Safe("esp", DrawEsp); Safe("radar", DrawRadar); Safe("info", DrawInfo);
+                    if (routine != null && routineMoves && autoTitle != null && !menu.Open) Menu.DrawAuto(gfx, autoTitle, autoSub, autoPart);
+                }
                 if (onTitle && !menu.Open) menu.DrawTitleHint(gfx);
                 menu.Draw(gfx, this, Time.unscaledDeltaTime);
             }
@@ -391,6 +402,7 @@ namespace CitlaliMenu
             invs.Clear(); picks.Clear(); guns.Clear(); bows.Clear(); nextArms = 0f; shotsNoted = 0;
             spawned.Clear(); queue.Clear(); handHome.Clear(); holding = false; Cheats.HoldAll = false; dayLock = -1f; downSince = -1f; reach = -1f; fogOff = false; fovSet = false;
             sceneHandle = scene.handle;
+            ResetAuto();
             menu.Open = MenuOpen = false;
             inGame = scene.IsValid() && scene.name == "Scene";
             onTitle = scene.IsValid() && scene.name == "Menu";
@@ -398,7 +410,7 @@ namespace CitlaliMenu
             flying = ccOff = wasFrozen = wasGod = wasSpiders = false;
             stopped.Clear(); world.Clear(); prefabs = null; tags.Clear(); 
             walkSet = runSet = -1f; hasSpot = false; nextRefs = 0f; nextTagScan = 0f; knockCheck = -1f;
-            if (inGame) { menu.Toast("Press B to open the Citlali Menu", 8f); }
+            if (inGame) { menu.Toast("Press J to open the Citlali Menu", 8f); }
         }
 
         private void FindRefs()
@@ -418,8 +430,8 @@ namespace CitlaliMenu
         private float reach = -1f, dayLock = -1f, downSince = -1f;
         private void TickGod()
         {
-            Access.Shield(Cheats.God, Cheats.NoHuTao);
-            if (Cheats.God)
+            Access.Shield(Cheats.Safe, Cheats.NoHuTao || Cheats.AutoRunning);
+            if (Cheats.Safe)
             {
                 if (PlayerReady)
                 {
@@ -438,10 +450,10 @@ namespace CitlaliMenu
                 if (reach > 0f) ai.attackDistance = reach;
                 reach = -1f;
             }
-            wasGod = Cheats.God;
+            wasGod = Cheats.Safe;
 
             // Knocked down and the day never moves on = stuck for good. Start the run over instead of leaving you there.
-            bool down = Cheats.God && starter != null && starter.daysCounter < 5f && fps != null && fps.gameObject.activeInHierarchy && fps.ragdollIsHere;
+            bool down = Cheats.Safe && starter != null && starter.daysCounter < 5f && fps != null && fps.gameObject.activeInHierarchy && fps.ragdollIsHere;
             if (!down) downSince = -1f;
             else if (downSince < 0f) downSince = Time.time;
             else if (Time.time - downSince > 12f && !menu.Open)
@@ -453,7 +465,7 @@ namespace CitlaliMenu
 
             // Safety net: if something still knocks you down, you wake up on the same day.
             if (starter == null) return;
-            if (!Cheats.God && !Cheats.LockDay) { dayLock = -1f; return; }
+            if (!Cheats.Safe && !Cheats.LockDay) { dayLock = -1f; return; }
             float day = starter.daysCounter;
             if (dayLock < 0.5f) dayLock = day;
             else if (day > dayLock + 0.4f) { starter.daysCounter = dayLock; Notes.Add("day " + day + " put back to " + dayLock); }
@@ -462,6 +474,7 @@ namespace CitlaliMenu
 
         private void TickFly()
         {
+            if (Cheats.AutoRunning) return;
             bool want = Cheats.Fly && PlayerReady && cc != null;
             if (!want)
             {
@@ -513,7 +526,7 @@ namespace CitlaliMenu
             else if (wasFrozen && nav != null && nav.enabled && nav.isOnNavMesh)
             {
                 nav.isStopped = false;
-                if (!Cheats.God) ai.dontHitPlayer = false;
+                if (!Cheats.Safe) ai.dontHitPlayer = false;
             }
             wasFrozen = Cheats.Freeze;
         }
@@ -800,6 +813,7 @@ namespace CitlaliMenu
         // ------------------------------------------------------------ teleport
         private bool MovePlayer(Vector3 p, bool snap)
         {
+            if (Cheats.AutoRunning) { menu.Toast("Auto finish is driving. Turn it off first"); return false; }
             if (!PlayerReady || cc == null) { menu.Toast(InGame ? "Get up or come out of hiding first" : "Start a run first"); return false; }
             var t = fps.transform;
             if (snap)
@@ -820,7 +834,9 @@ namespace CitlaliMenu
         {
             Vector3.zero, new Vector3(13f, 13.28f, 6f), new Vector3(-12f, 13.28f, 6f), new Vector3(13.5f, 13.28f, -8f),
             new Vector3(15f, 20.10f, 4f), new Vector3(-9.5f, 20.10f, -4.5f), new Vector3(-8.5f, 26.85f, -2.5f),
-            new Vector3(-2.3f, 7.20f, -5.5f), new Vector3(1f, 1.25f, -4.5f), new Vector3(-1f, 17.05f, -21.5f)
+            new Vector3(-2.3f, 7.20f, -5.5f), new Vector3(1f, 1.25f, -4.5f), new Vector3(-1f, 17.05f, -21.5f),
+            new Vector3(-0.5f, 13.28f, 11f), new Vector3(20f, 11.8f, -14.6f), new Vector3(12.5f, 12f, -19.5f),
+            new Vector3(4f, 33.6f, 2f), new Vector3(-5f, 12.4f, -34f), new Vector3(-7f, 20.1f, -23.5f)
         };
 
         public void Teleport(int room)
@@ -831,7 +847,12 @@ namespace CitlaliMenu
                 if (ender == null || ender.PlayerStartPos == null) { menu.Toast("Start a run first"); return; }
                 ok = MovePlayer(ender.PlayerStartPos.position, false);
             }
-            else ok = MovePlayer(RoomPos[room], true);
+            else
+            {
+                NavMeshHit near;
+                if (room > 9 && !NavMesh.SamplePosition(RoomPos[room], out near, 7f, -1)) { menu.Toast("Can't find a safe spot there"); return; }
+                ok = MovePlayer(room > 9 && NavMesh.SamplePosition(RoomPos[room], out near, 7f, -1) ? near.position : RoomPos[room], true);
+            }
             if (ok) menu.Toast(Data.Rooms[room]);
         }
 
@@ -887,7 +908,7 @@ namespace CitlaliMenu
         private void ScanItems()
         {
             if (prefabs == null) { LoadPrefabs(); if (prefabs == null) return; }
-            if (!(menu.Open && menu.Tab == 2) && !Cheats.EspItems && !Cheats.Radar) return;
+            if (!(menu.Open && menu.Tab == Menu.ItemsPage) && !Cheats.EspItems && !Cheats.Radar) return;
             float now = Time.unscaledTime;
             if (now < nextTagScan) return;
             nextTagScan = now + 1f;
@@ -1127,7 +1148,7 @@ namespace CitlaliMenu
         private void DrawEsp()
         {
             esp.Clear();
-            if (!Cheats.EspItems && !Cheats.EspCitlali && !Cheats.EspTraps && !Cheats.EspLines) return;
+            if (!Cheats.EspItems && !Cheats.EspCitlali && !Cheats.EspTraps && !Cheats.EspLines && !Cheats.EspLocks) return;
             var cam = GameCamera();
             if (cam == null) return;
             float x, y, d;
@@ -1141,6 +1162,13 @@ namespace CitlaliMenu
                 foreach (var t in traps)
                     if (t != null && Project(cam, t.position, out x, out y, out d))
                         esp.Add(new EspEntry { Label = "Trap", Color = new Col(1f, 0.62f, 0.35f), X = x, Y = y, Dist = d });
+            }
+            if (Cheats.EspLocks)
+            {
+                FindLocks();
+                foreach (var l in locks)
+                    if (l.Value != null && Project(cam, l.Value.position, out x, out y, out d))
+                        esp.Add(new EspEntry { Label = l.Key, Color = new Col(0.55f, 1f, 0.55f), X = x, Y = y, Dist = d });
             }
             Vector3 her;
             if (Cheats.EspLines && HerPosition(out her) && Project(cam, her + Vector3.up * 2f, out x, out y, out d))
@@ -1231,22 +1259,58 @@ namespace CitlaliMenu
             // fly
             Patch(typeof(FirstPersonController_Egen), "FixedUpdate", nameof(PlayerPhysics));
             // keep the game's hands off the mouse while the menu is open
-            Patch(typeof(FirstPersonController_Egen), "RotateView", nameof(NotInMenu));
-            Patch(typeof(MouseLook), "LookRotation", nameof(NotInMenu));
+            Patch(typeof(FirstPersonController_Egen), "RotateView", nameof(FreeLook));
+            Patch(typeof(MouseLook), "LookRotation", nameof(FreeLook));
             Patch(typeof(MouseLook), "UpdateCursorLock", nameof(NotInMenu));
-            Patch(typeof(PickUp), "Update", nameof(NotInMenu));
+            Patch(typeof(PickUp), "Update", nameof(HandBefore), nameof(HandAfter));
+            Patch(typeof(openDoors), "Update", nameof(DoorBefore), nameof(DoorAfter));
+            Patch(Access.Find("SpeedrunUtilities"), "Update", nameof(TimerBefore), nameof(TimerAfter));
             Patch(typeof(shootGun), "Update", nameof(NotInMenu));
             Patch(typeof(ShootArrow), "Update", nameof(NotInMenu));
             MenuPlugin.L.LogInfo("Hooks installed: " + done + "/" + total);
         }
 
         private static bool NotInMenu() { return !Core.MenuOpen; }
+        private static bool FreeLook() { return !Core.MenuOpen && !Cheats.AutoRunning; }
+
+        // While the auto run is driving, only its own presses reach the game.
+        private static bool HandBefore(PickUp __instance)
+        {
+            if (Core.MenuOpen || (Cheats.AutoRunning && !Core.Direct)) return false;
+            if (Cheats.Reach) try { Core.ReachOn(__instance.SeeRay, __instance.layerMask, g => __instance.SeeRay = g); } catch { }
+            return true;
+        }
+        private static void HandAfter(PickUp __instance) { try { Core.ReachOff(g => __instance.SeeRay = g); } catch { } }
+        private static bool DoorBefore(openDoors __instance)
+        {
+            if (Core.MenuOpen || Cheats.AutoRunning) return false;
+            if (Cheats.Reach) try { Core.ReachOn(__instance.doorRay, __instance.layerMask, g => __instance.doorRay = g); } catch { }
+            return true;
+        }
+        private static void DoorAfter(openDoors __instance) { try { Core.ReachOff(g => __instance.doorRay = g); } catch { } }
+
+        // The timer belongs to HauOwO's mod. Let it tick, then take back however much shouldn't have counted.
+        private static void TimerBefore(out float __state)
+        {
+            __state = -1f;
+            if (!Cheats.FreezeTimer && Cheats.TimerSpeed > 0.95f && Cheats.TimerSpeed < 1.05f) return;
+            var t = Access.Get("SpeedrunUtilities", "gameTimer");
+            if (t is float) __state = (float)t;
+        }
+        private static void TimerAfter(float __state)
+        {
+            if (__state < 0f) return;
+            var t = Access.Get("SpeedrunUtilities", "gameTimer");
+            if (!(t is float)) return;
+            float added = (float)t - __state;
+            if (added > 0f) Access.Set("SpeedrunUtilities", "gameTimer", __state + (Cheats.FreezeTimer ? 0f : added * Cheats.TimerSpeed));
+        }
 
         private static void CaughtUpdate(playerCaught __instance)
         {
             if (__instance == null) return;
-            if (Cheats.God || Cheats.Freeze) __instance.grannyTakePlayer = false;
-            if (!Cheats.God) return;
+            if (Cheats.Safe || Cheats.Freeze) __instance.grannyTakePlayer = false;
+            if (!Cheats.Safe) return;
             __instance.spiderBitePlayer = false;
             __instance.explodingPlayer = false;
             __instance.playerFallDead = false;
@@ -1256,20 +1320,20 @@ namespace CitlaliMenu
         // Everything that floors the player ends up here. Refusing it keeps the camera and controls with you.
         private static bool NotKnockedDown(FirstPersonController_Egen __instance)
         {
-            if (!Cheats.God) return true;
+            if (!Cheats.Safe) return true;
             try { if (__instance != null) __instance.playerCaught = false; } catch { }
             return false;
         }
 
         private static bool TrapEnter(Collider other)
         {
-            try { return !Cheats.God || other == null || (other.gameObject.name != "Player" && other.transform.root.name != "Player"); }
+            try { return !Cheats.Safe || other == null || (other.gameObject.name != "Player" && other.transform.root.name != "Player"); }
             catch { return true; }
         }
 
         private static void CalmHer(EnemyAIGranny her)
         {
-            if (Cheats.God || Cheats.Freeze)
+            if (Cheats.Safe || Cheats.Freeze)
             {
                 her.dontHitPlayer = true;
                 her.startAttack = false;
@@ -1277,33 +1341,49 @@ namespace CitlaliMenu
                 her.GrannyGonnaSmack = false;
                 her.playerGetCaught = false;
             }
-            if (Cheats.Unseen)
+            if (Cheats.NoSee)
             {
                 her.seePlayer = false;
                 her.huntPlayer = false;
                 her.grannyIsFollow = false;
                 her.playerNearGranny = false;
             }
-            if (Cheats.Deaf) { her.grannyHearPlayer = false; her.grannyHearObject = false; }
+            if (Cheats.NoHear) { her.grannyHearPlayer = false; her.grannyHearObject = false; }
         }
 
         private static bool HerBrain(EnemyAIGranny __instance)
         {
-            try { if (__instance != null) CalmHer(__instance); } catch { }
+            try { if (__instance != null) { CalmHer(__instance); SpeedBack(__instance); } } catch { }
             return !Cheats.Freeze;
         }
         private static void HerBrainAfter(EnemyAIGranny __instance)
         {
-            try { if (__instance != null) CalmHer(__instance); } catch { }
+            try { if (__instance != null) { CalmHer(__instance); SpeedUp(__instance); } } catch { }
+        }
+
+        // Her brain should only ever see her normal speed, so the change is taken off before it runs and put back after.
+        private static float paceBase, paceSet = -1f;
+        private static void SpeedBack(EnemyAIGranny her)
+        {
+            var nav = her.navComponent;
+            if (paceSet >= 0f && nav != null && Mathf.Abs(nav.speed - paceSet) < 0.001f) nav.speed = paceBase;
+            paceSet = -1f;
+        }
+        private static void SpeedUp(EnemyAIGranny her)
+        {
+            var nav = her.navComponent;
+            if (nav == null || Mathf.Abs(Cheats.HerSpeed - 1f) < 0.05f) return;
+            paceBase = nav.speed; nav.speed = paceSet = paceBase * Cheats.HerSpeed;
         }
 
         // Size and spin only touch her visible model, after the mod has posed it.
         private static FieldInfo rootField, brainField;
         private static float sizeSet = -1f, sizeBase = 1f;
+        private static float lift; private static Vector3 liftedTo;
         private static void HerShape(object __instance)
         {
             bool sized = Mathf.Abs(Cheats.HerSize - 1f) > 0.04f;
-            if (!sized && !Cheats.Spin && sizeSet < 0f) return;
+            if (!sized && !Cheats.Spin && !Cheats.Float && !Cheats.UpsideDown && sizeSet < 0f) return;
             try
             {
                 var t = __instance.GetType();
@@ -1321,6 +1401,11 @@ namespace CitlaliMenu
                 float want = sized ? sizeBase * Cheats.HerSize : sizeBase;
                 if (Mathf.Abs(now - want) > 0.0005f) tf.localScale = new Vector3(want, want, want);
                 sizeSet = sized ? want : -1f;
+                if (Cheats.UpsideDown) tf.rotation = tf.rotation * Quaternion.Euler(0f, 0f, 180f);
+                float up = (Cheats.UpsideDown ? 4f * (sized ? Cheats.HerSize : 1f) : 0f) + (Cheats.Float ? 1.1f + 0.45f * Mathf.Sin(Time.time * 2.2f) : 0f);
+                if ((tf.position - liftedTo).sqrMagnitude < 0.000001f) tf.position -= Vector3.up * lift; // not moved since last time
+                lift = up; if (up > 0f) tf.position += Vector3.up * up;
+                liftedTo = tf.position;
                 if (Cheats.Spin) tf.rotation = Quaternion.AngleAxis(Time.time * 420f % 360f, Vector3.up) * tf.rotation;
             }
             catch { }
@@ -1328,14 +1413,14 @@ namespace CitlaliMenu
 
         private static bool HerEyes(EnemyEye __instance)
         {
-            if (!Cheats.Unseen && !Cheats.Freeze) return true;
+            if (!Cheats.NoSee && !Cheats.Freeze) return true;
             if (__instance != null) { __instance.seePlayer = false; __instance.seePlayerL = false; __instance.seePlayerR = false; }
             return false;
         }
 
-        private static bool HerEars() { return !Cheats.Deaf && !Cheats.Freeze; }
+        private static bool HerEars() { return !Cheats.NoHear && !Cheats.Freeze; }
         private static void FrozenPose(ref float dt) { if (Cheats.Freeze) dt = 0.00001f; }
         private static void FrozenLaPeace(ref float dt) { if (Cheats.Freeze) dt = 0f; }
-        private static bool PlayerPhysics() { return !Cheats.Fly; }
+        private static bool PlayerPhysics() { return !Cheats.Fly && !Cheats.AutoRunning; }
     }
 }

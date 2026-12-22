@@ -1,6 +1,6 @@
 # Granny: Citlali Mod + Citlali Menu
 
-HauOwO's **Granny: Citlali** mod with a mod menu added. Press **B** in game to open the menu.
+HauOwO's **Granny: Citlali** mod with a mod menu added. Press **J** in game to open the menu.
 
 ## Who made what
 
@@ -25,21 +25,22 @@ Then:
 2. Close the game.
 3. Copy everything from the unzipped folder into the folder that has `Granny.exe` in it. When Windows asks, choose **Replace the files**.
 4. Start `Granny.exe`. The first launch can take a few minutes and may need internet.
-5. Press **B** to open the menu.
+5. Press **J** to open the menu.
 
 This was made for the Granny build that HauOwO's mod uses (Unity 6000.0.58). Other versions of the game may not work.
 
 ## What the menu does
 
-- **Player:** god mode, fly, fly through walls, infinite ammo, lock the day, walk speed, field of view
-- **Citlali:** freeze her, hide from her, change her size, make her spin, knock her out, send her away, turn off Freaky Hu Tao
+- **Player:** god mode, fly, fly through walls, infinite ammo, lock the day, long reach, walk speed, field of view, position and speed display
+- **Citlali:** freeze her, hide from her, change her size, make her spin, knock her out (or keep her out), send her away, change her speed, make her float or walk upside down, turn off Freaky Hu Tao
+- **Speedrun:** auto finish the run (instant, or satisfying, which does every step for you), unlock everything with the master key in your hand, freeze the timer or change its speed, skip the bed by itself
 - **Items:** spawn any item, put it in your hand, hold everything at once
-- **ESP:** items, Citlali, traps, radar
-- **World:** night light, disco light, no fog, game speed, remove traps, restart the run
-- **Teleport:** 10 rooms, plus your own saved spot
+- **ESP:** items, Citlali, traps, locks and what opens them, radar
+- **World:** night light, disco light, no fog, game speed, gravity, mute, open or close every door, throw everything around, remove traps, restart the run
+- **Teleport:** 16 rooms, plus your own saved spot
 - **Menu:** drag it anywhere, 6 colors
 
-`B` used to skip the bed animation. That is now `N`.
+`B` still skips the bed animation, same as in the original mod.
 
 ## Free, always
 

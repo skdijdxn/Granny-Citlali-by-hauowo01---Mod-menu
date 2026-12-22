@@ -218,8 +218,8 @@ internal static class SpeedrunUtilities
             }
         }
 
-        // N: Skip bed animation (B opens the Citlali Menu) (waits until startNewDay.Start() and endDay.EndDay() finish setup)
-        if (inGameplay && Input.GetKeyDown(KeyCode.N))
+        // B: Skip bed animation (J opens the Citlali Menu) (waits until startNewDay.Start() and endDay.EndDay() finish setup)
+        if (inGameplay && Input.GetKeyDown(KeyCode.B))
             pendingBedSkip = true;
 
         if (inGameplay && pendingBedSkip)
@@ -488,7 +488,7 @@ internal static class SpeedrunUtilities
 
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
-        Log?.Invoke("Skipped bed animation (N). day=" + starter.daysCounter.ToString("F0") +
+        Log?.Invoke("Skipped bed animation (B). day=" + starter.daysCounter.ToString("F0") +
             " movedGranny=" + movedGranny +
             (starter.Granny != null ? " pos=" + starter.Granny.transform.position : ""));
     }
@@ -705,8 +705,8 @@ internal static class SpeedrunUtilities
             const string note =
                 "Keys:\n" +
                 "K: Advanced Settings\n" +
-                "B: Citlali Menu\n" +
-                "N: Skip bed animation\n" +
+                "J: Citlali Menu\n" +
+                "B: Skip bed animation\n" +
                 "L: Timer (Press when RED to reset)\n" +
                 "M: Restart Run\n" +
                 "Z: Hold to Zoom (Scroll, max 300%)\n" +

@@ -21,8 +21,8 @@
 - **Custom Endings:** Includes custom Bad Ending videos (with Respawn / Title Screen options) and a 3D animated Good Ending sequence with a custom victory screen.
 - **Speedrun & Utility Hotkeys:**
   - `K`: Open Advanced Settings
-  - `B`: Open the Citlali Menu
-  - `N`: Skip bed wake-up animation
+  - `J`: Open the Citlali Menu
+  - `B`: Skip bed wake-up animation
   - `L`: Toggle / Reset Timer (when red)
   - `M`: Restart Run
   - `Z`: Hold to Zoom (scroll up to 300%)

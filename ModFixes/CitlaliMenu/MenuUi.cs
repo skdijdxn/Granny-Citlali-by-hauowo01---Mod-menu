@@ -45,6 +45,12 @@ namespace CitlaliMenu
         void LoadSpot();
         bool HasSpot { get; }
         void Teleport(int room);
+        void FinishNow();
+        void UnlockAll();
+        void UnlockFront();
+        void ResetTimer();
+        void Doors(bool open);
+        void Toss();
     }
 
     public sealed class ItemDef
@@ -67,13 +73,24 @@ namespace CitlaliMenu
         public static bool HoldAll;
         public static bool NightLight, Disco, NoFog;
         public static bool EspItems, EspCitlali, EspTraps, EspLines, Radar, EspDistance = true;
+        public static bool Reach, Info, Float, UpsideDown, KeepOut, EspLocks, Mute;
+        public static bool FreezeTimer, AutoInstant, AutoSatisfying, AutoSide = true, SkipBed;
+        public static float TimerSpeed = 1f, AutoSpeed = 1f, HerSpeed = 1f, Gravity = 1f;
+
+        // True while the satisfying auto finish is moving you around. You can't be hit, seen or heard during it.
+        public static bool AutoRunning;
+        public static bool Safe { get { return God || AutoRunning; } }
+        public static bool NoSee { get { return Unseen || AutoRunning; } }
+        public static bool NoHear { get { return Deaf || AutoRunning; } }
+
         public static float FlySpeed = 12f, WalkMult = 1f, Fov = 65f, HerSize = 1f, Bright = 1.2f, GameSpeed = 1f, EspRange = 80f;
 
         public static void AllOff()
         {
             God = Fly = NoClip = LockDay = Ammo = Freeze = Unseen = Deaf = Space = Spin = FreezeSpiders = NoHuTao = HoldAll = false;
             NightLight = Disco = NoFog = EspItems = EspCitlali = EspTraps = EspLines = Radar = false;
-            WalkMult = HerSize = GameSpeed = 1f; Fov = 65f;
+            Reach = Info = Float = UpsideDown = KeepOut = EspLocks = Mute = FreezeTimer = AutoInstant = AutoSatisfying = SkipBed = false;
+            WalkMult = HerSize = GameSpeed = TimerSpeed = HerSpeed = Gravity = 1f; Fov = 65f;
         }
 
         public static string Describe()
@@ -86,6 +103,11 @@ namespace CitlaliMenu
             if (EspLines) s += "EspLines "; if (Radar) s += "Radar ";
             if (WalkMult != 1f) s += "Walk=" + WalkMult.ToString("0.0") + " "; if (HerSize != 1f) s += "Size=" + HerSize.ToString("0.0") + " ";
             if (GameSpeed != 1f) s += "Speed=" + GameSpeed.ToString("0.0") + " "; if (Fov != 65f) s += "Fov=" + Fov.ToString("0") + " ";
+            if (Reach) s += "Reach "; if (Info) s += "Info "; if (Float) s += "Float "; if (UpsideDown) s += "UpsideDown "; if (KeepOut) s += "KeepOut ";
+            if (EspLocks) s += "EspLocks "; if (Mute) s += "Mute "; if (FreezeTimer) s += "FreezeTimer "; if (AutoInstant) s += "AutoInstant ";
+            if (AutoSatisfying) s += "AutoSatisfying "; if (SkipBed) s += "SkipBed ";
+            if (TimerSpeed != 1f) s += "Timer=" + TimerSpeed.ToString("0.0") + " "; if (HerSpeed != 1f) s += "HerSpeed=" + HerSpeed.ToString("0.0") + " ";
+            if (Gravity != 1f) s += "Gravity=" + Gravity.ToString("0.0") + " ";
             return s.Length == 0 ? "nothing on" : s;
         }
     }
@@ -167,7 +189,8 @@ namespace CitlaliMenu
         public static readonly string[] Rooms =
         {
             "Your bedroom", "Kitchen", "Living room", "Dining room", "Bathroom", "Upstairs bedroom",
-            "Attic", "Cellar", "Garage", "Secret basement"
+            "Attic", "Cellar", "Garage", "Secret basement",
+            "Front door", "Backyard", "Playhouse", "Spider attic", "Old house", "Weapon room"
         };
     }
 
@@ -182,10 +205,12 @@ namespace CitlaliMenu
         private static readonly Col BtnHover = new Col(0.30f, 0.20f, 0.46f, 1f);
         private static Col Panel { get { return new Col(0.09f, 0.05f, 0.14f, Look.Solid); } }
 
-        private static readonly string[] Tabs = { "Player", "Citlali", "Items", "ESP", "World", "Teleport", "Menu" };
+        private static readonly string[] Tabs = { "Player", "Citlali", "Speedrun", "Items", "ESP", "World", "Teleport", "Menu" };
 
         public const float W = 960f, H = 660f;
+        public const int ItemsPage = 3;
         public int Tab;
+        public bool Quiet;          // the ending is playing: draw nothing over it unless the menu is opened
         public bool Open;
         public float Anim;          // 0 closed .. 1 open
         public float PixelScale = 1f;
@@ -215,7 +240,7 @@ namespace CitlaliMenu
             g.Ring(x, y, w, 54, 24, Accent.Fade(0.45f + 0.55f * pulse));
             g.Text(x + 84, y, w - 90, 54, "opens the Citlali Menu", 20, White, 0);
             g.Fill(x + 30, y + 9, 40, 36, 10, Accent);
-            g.Text(x + 30, y + 9, 40, 36, "B", 22, Ink, 1);
+            g.Text(x + 30, y + 9, 40, 36, "J", 22, Ink, 1);
         }
 
         private bool Over(float x, float y, float w, float h)
@@ -226,7 +251,7 @@ namespace CitlaliMenu
             g = gfx; host = h; dt = Math.Min(delta, 0.1f);
             Anim = Math.Max(0f, Math.Min(1f, Anim + (Open ? dt : -dt) * 7f));
             if (Anim > 0f) DrawPanel();
-            else { dragging = -1; moving = false; if (h.InGame && Look.ShowActive) DrawActiveList(); }
+            else { dragging = -1; moving = false; if (h.InGame && Look.ShowActive && !Quiet) DrawActiveList(); }
             DrawToast();
         }
 
@@ -260,7 +285,7 @@ namespace CitlaliMenu
             g.Fill(x + 14, y + 100, 196, H - 114, 18, new Col(1, 1, 1, 0.045f * k));
 
             // Citlali peeks over the top edge and reacts to the open tab
-            int[] faces = { 3, Cheats.Freeze ? 10 : 1, 6, 8, 2, 9, 0 };
+            int[] faces = { 3, Cheats.Freeze ? 10 : 1, 7, 6, 8, 2, 9, 0 };
             g.Ring(x, y, W, H, 26, (moving ? Accent : Border).Fade(k));
             g.Emoji(faces[Tab], x + W - 206, y - 88, 176, k);
 
@@ -277,7 +302,7 @@ namespace CitlaliMenu
                 g.Text(x + 44, ty, 150, 46, Tabs[i], 21, (i == Tab ? Ink : White).Fade(k), 0);
                 if (over && Pressed) { Tab = i; Pressed = false; dragging = -1; }
             }
-            g.Text(x + 36, y + H - 74, 170, 22, "B opens and closes", 14, Soft.Fade(k), 0);
+            g.Text(x + 36, y + H - 74, 170, 22, "J opens and closes", 14, Soft.Fade(k), 0);
             g.Text(x + 36, y + H - 52, 170, 22, "Drag the top to move", 14, Soft.Fade(k), 0);
 
             ox = x + 228; oy = y + 104; ow = W - 252; col = 0;
@@ -285,10 +310,11 @@ namespace CitlaliMenu
             {
                 case 0: PlayerTab(); break;
                 case 1: CitlaliTab(); break;
-                case 2: ItemsTab(ox, oy, ow); break;
-                case 3: EspTab(); break;
-                case 4: WorldTab(); break;
-                case 5: TeleportTab(ox, oy, ow); break;
+                case 2: SpeedrunTab(); break;
+                case ItemsPage: ItemsTab(ox, oy, ow); break;
+                case 4: EspTab(); break;
+                case 5: WorldTab(); break;
+                case 6: TeleportTab(ox, oy, ow); break;
                 default: MenuTab(); break;
             }
         }
@@ -310,6 +336,8 @@ namespace CitlaliMenu
             Toggle(3, "Fly through walls", "Only while flying", ref Cheats.NoClip);
             Toggle(4, "Infinite ammo", "Shotgun and crossbow", ref Cheats.Ammo);
             Toggle(5, "Lock the day", "The day count never goes up", ref Cheats.LockDay);
+            Toggle(9, "Long reach", "Grab and open from across the room", ref Cheats.Reach);
+            Toggle(10, "Show position and speed", "Small box, bottom right", ref Cheats.Info);
             Slider(6, "Walk speed", ref Cheats.WalkMult, 0.5f, 4f, 1);
             Slider(7, "Fly speed", ref Cheats.FlySpeed, 3f, 40f, 0);
             Slider(8, "Field of view", ref Cheats.Fov, 40f, 110f, 0);
@@ -327,12 +355,38 @@ namespace CitlaliMenu
             Toggle(15, "Make her spin", "Round and round", ref Cheats.Spin);
             Toggle(16, "Freeze the spiders", "And whatever else walks", ref Cheats.FreezeSpiders);
             Toggle(18, "No Freaky Hu Tao", "She never shows up", ref Cheats.NoHuTao);
+            Toggle(19, "Keep her knocked out", "Gets up, goes right back down", ref Cheats.KeepOut);
+            Toggle(20, "Make her float", "Up and down, like a balloon", ref Cheats.Float);
+            Toggle(28, "Upside down", "She walks on her head", ref Cheats.UpsideDown);
             Slider(17, "Her size", ref Cheats.HerSize, 0.2f, 3f, 1);
+            Slider(29, "Her speed", ref Cheats.HerSpeed, 0.1f, 5f, 1);
             Row(8, 60);
             if (Button("Knock her out", true)) host.KnockOut();
             if (Button("Send her far away", true)) host.SendAway();
             if (Button("Bring her here", true)) host.BringHer();
             if (Button("Go to her", true)) host.GoToHer();
+        }
+
+        private void SpeedrunTab()
+        {
+            bool instant = Cheats.AutoInstant, satisfying = Cheats.AutoSatisfying;
+            Toggle(61, "Auto finish: instant", "You wake up, the run is over", ref Cheats.AutoInstant);
+            Toggle(62, "Auto finish: satisfying", "Does every step for you", ref Cheats.AutoSatisfying);
+            if (Cheats.AutoInstant && !instant) Cheats.AutoSatisfying = false;
+            if (Cheats.AutoSatisfying && !satisfying) Cheats.AutoInstant = false;
+            Slider(63, "Satisfying speed", ref Cheats.AutoSpeed, 0.3f, 4f, 1);
+            Toggle(64, "Open the side locks too", "Safe, garage, weapons and so on", ref Cheats.AutoSide);
+            Toggle(65, "Freeze the timer", "The clock stops where it is", ref Cheats.FreezeTimer);
+            Slider(66, "Timer speed", ref Cheats.TimerSpeed, 0.1f, 3f, 1);
+            Toggle(67, "Skip the bed by itself", "No need to press B", ref Cheats.SkipBed);
+            Row(8, 60);
+            if (Button("Unlock everything", true)) host.UnlockAll();
+            if (Button("Unlock just the front door", true)) host.UnlockFront();
+            if (Button("Finish the run now", true)) host.FinishNow();
+            if (Button("Timer back to zero", true)) host.ResetTimer();
+            Row(4, 48);
+            g.Text(ox + 4, oy, ow, 22, "Both unlock buttons put the master key in your hand.", 14, Soft.Fade(k), 0);
+            g.Text(ox + 4, oy + 22, ow, 22, "Auto finish starts when you're awake and this menu is closed.", 14, Soft.Fade(k), 0);
         }
 
         private void EspTab()
@@ -343,6 +397,7 @@ namespace CitlaliMenu
             Toggle(24, "Line to her", "Points at Citlali", ref Cheats.EspLines);
             Toggle(25, "Radar", "Little map, bottom left", ref Cheats.Radar);
             Toggle(26, "Show distance", "How far away it is", ref Cheats.EspDistance);
+            Toggle(30, "Lock ESP", "What's still locked, and its key", ref Cheats.EspLocks);
             Slider(27, "Range", ref Cheats.EspRange, 10f, 120f, 0);
             Row(6, 60);
             for (int i = 0; i < 5; i++)
@@ -362,7 +417,12 @@ namespace CitlaliMenu
             Toggle(33, "No fog", "See right across the yard", ref Cheats.NoFog);
             Slider(34, "Light brightness", ref Cheats.Bright, 0.3f, 4f, 1);
             Slider(35, "Game speed", ref Cheats.GameSpeed, 0.2f, 3f, 1);
+            Slider(36, "Gravity", ref Cheats.Gravity, 0f, 3f, 1);
+            Toggle(37, "Mute the game", "Every sound off", ref Cheats.Mute);
             Row(8, 60);
+            if (Button("Open every door and drawer", true)) host.Doors(true);
+            if (Button("Close every door and drawer", true)) host.Doors(false);
+            if (Button("Throw everything around", true)) host.Toss();
             if (Button("Remove all traps", true)) host.RemoveTraps();
             if (Button("Delete items I spawned", true)) host.CleanUp();
             if (Button("Restart the run", true)) host.Restart();
@@ -517,6 +577,13 @@ namespace CitlaliMenu
             Chip(Cheats.Unseen, "Unseen", ref y);
             Chip(Cheats.Deaf, "Unheard", ref y);
             Chip(Cheats.HoldAll, "Holding everything", ref y);
+            Chip(Cheats.AutoInstant, "Auto finish: instant", ref y);
+            Chip(Cheats.AutoSatisfying, "Auto finish: satisfying", ref y);
+            Chip(Cheats.FreezeTimer, "Timer frozen", ref y);
+            Chip(!Cheats.FreezeTimer && Cheats.TimerSpeed != 1f, "Timer " + Cheats.TimerSpeed.ToString("0.0") + "x", ref y);
+            Chip(Cheats.KeepOut, "Citlali stays down", ref y);
+            Chip(Cheats.Reach, "Long reach", ref y);
+            Chip(Cheats.Mute, "Muted", ref y);
             Chip(Cheats.GameSpeed != 1f, "Speed " + Cheats.GameSpeed.ToString("0.0") + "x", ref y);
         }
 
@@ -537,6 +604,28 @@ namespace CitlaliMenu
             g.Fill(x, y, w, 46, 20, Panel.Fade(a));
             g.Ring(x, y, w, 46, 20, Border.Fade(a));
             g.Text(x, y, w, 46, toast, 19, White.Fade(a), 1);
+        }
+
+        // progress of the satisfying auto finish, bottom centre
+        public static void DrawAuto(IGfx g, string title, string sub, float part)
+        {
+            const float w = 520f, h = 84f; float x = (g.Width - w) * 0.5f, y = g.Height - h - 40f;
+            g.Fill(x, y, w, h, 22, Panel);
+            g.Ring(x, y, w, h, 22, Accent);
+            g.Text(x + 24, y + 10, 200, 24, title, 16, Soft, 0);
+            g.Text(x + w - 224, y + 10, 200, 24, "J, Speedrun to stop", 14, Soft, 2);
+            g.Text(x + 24, y + 32, w - 48, 28, sub ?? "", 20, White, 0);
+            float bw = w - 48f, p = Math.Max(0f, Math.Min(1f, part));
+            g.Fill(x + 24, y + 66, bw, 6, 3, Btn);
+            if (bw * p > 6f) g.Fill(x + 24, y + 66, bw * p, 6, 3, Accent);
+        }
+
+        public static void DrawInfo(IGfx g, string top, string bottom)
+        {
+            const float w = 300f, h = 62f; float x = g.Width - w - 24f, y = g.Height - h - 24f;
+            g.Fill(x, y, w, h, 16, new Col(0.09f, 0.05f, 0.14f, 0.72f));
+            g.Text(x + 16, y + 8, w - 32, 22, top, 15, White, 0);
+            g.Text(x + 16, y + 32, w - 32, 22, bottom, 15, Soft, 0);
         }
 
         public static void DrawLine(IGfx g, float x1, float y1, float x2, float y2, Col c)
